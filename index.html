@@ -6,6 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f172a" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Tokyo Open · Dec 30 – Jan 2</title>
@@ -905,19 +906,125 @@
   // =========================================================================
   // 9. LIVE AREA SCAN (Fixed Places API New + Clear Diagnostics)
   // =========================================================================
-  async function scanCurrentArea() {
-    if (!map || typeof google === "undefined") return showToast("Map not loaded yet — check your Google Maps API key.");
-    const btn = document.getElementById("scanAreaBtn");
-    btn.disabled = true; btn.textContent = "⏳ Scanning nearby places...";
+async function scanOpenStreetMapTokyo(center, slot) {
+    const { lat, lng } = center;
+    let filters = `
+      node["amenity"~"restaurant|fast_food|cafe"](around:700,${lat},${lng});
+      node["shop"="convenience"](around:700,${lat},${lng});
+    `;
+    if (state.category === "cafe") {
+      filters = `node["amenity"="cafe"](around:800,${lat},${lng});`;
+    } else if (state.category === "shop") {
+      filters = `
+        node["shop"~"department_store|mall|supermarket|variety_store|electronics"](around:850,${lat},${lng});
+        way["shop"~"department_store|mall"](around:850,${lat},${lng});
+      `;
+    } else if (state.category === "24h" || state.onlyAtm) {
+      filters = `
+        node["shop"="convenience"](around:800,${lat},${lng});
+        node["amenity"="atm"](around:800,${lat},${lng});
+      `;
+    } else if (state.onlyWarm) {
+      filters = `
+        node["amenity"~"karaoke_box|internet_cafe|public_bath|fast_food"](around:900,${lat},${lng});
+        node["leisure"="sauna"](around:900,${lat},${lng});
+      `;
+    }
 
+    const query = `[out:json][timeout:15];(${filters});out center 35;`;
+    const endpoints = [
+      "https://overpass-api.de/api/interpreter",
+      "https://overpass.kumi.systems/api/interpreter"
+    ];
+
+    let data = null;
+    for (const url of endpoints) {
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: "data=" + encodeURIComponent(query)
+        });
+        if (res.ok) { data = await res.json(); break; }
+      } catch {}
+    }
+    if (!data || !data.elements) throw new Error("OpenStreetMap busy — try again in a few seconds.");
+
+    const existing = new Set(state.venues.map(v => v.id));
+    let added = 0;
+
+    data.elements.forEach(el => {
+      const tags = el.tags || {};
+      const enName = tags["name:en"] || tags["brand:en"];
+      const jpName = tags.name || tags.brand;
+      const displayName = enName && jpName && enName !== jpName ? `${enName} (${jpName})` : (enName || jpName);
+      const pLat = el.lat ?? el.center?.lat;
+      const pLng = el.lon ?? el.center?.lon;
+      if (!displayName || !pLat || !pLng) return;
+
+      const id = `osm_${el.type}_${el.id}`;
+      if (existing.has(id)) return;
+
+      const types = [];
+      if (tags.amenity === "cafe") types.push("cafe");
+      if (tags.shop === "convenience") types.push("convenience_store");
+      if (tags.shop === "department_store") types.push("department_store");
+      if (tags.shop === "mall") types.push("shopping_mall");
+      if (tags.tourism === "hotel") types.push("lodging");
+
+      const hintParts = [
+        tags.cuisine ? `Cuisine: ${tags.cuisine}` : "",
+        tags.level ? `Floor ${tags.level}F` : "",
+        tags.opening_hours ? `Hours: ${tags.opening_hours}` : "",
+        tags.amenity === "atm" || tags.atm === "yes" ? "ATM" : ""
+      ].filter(Boolean);
+
+      const scored = scoreLiveGooglePlace({
+        place_id: id,
+        name: displayName,
+        vicinity: hintParts.join(" · ") || "Tokyo (Live OSM Scan)",
+        types,
+        geometry: { location: { lat: () => pLat, lng: () => pLng } }
+      }, slot);
+
+      scored.id = id;
+      scored.sourceType = "Tokyo Heuristic (Live OpenStreetMap)";
+      if (tags.amenity === "atm" || tags.atm === "yes") scored.hasAtm = true;
+      if (tags.opening_hours === "24/7") {
+        scored.confidence = Math.max(scored.confidence, 92);
+        scored.gotchas = Array.from(new Set([...scored.gotchas, "24/7 Listed"]));
+        scored.schedule = {
+          dec30: { open: 0, close: 24, label: "Open 24h (OSM)" },
+          dec31: { open: 0, close: 24, label: "Open 24h (OSM)" },
+          jan1:  { open: 0, close: 24, label: "Open 24h (OSM)" },
+          jan2:  { open: 0, close: 24, label: "Open 24h (OSM)" }
+        };
+      }
+
+      state.venues.push(scored);
+      existing.add(id);
+      added++;
+    });
+
+    return added;
+  }
+
+  async function scanCurrentArea() {
+    if (!map) return showToast("Wait for the map to load first.");
+    const btn = document.getElementById("scanAreaBtn");
+    btn.disabled = true;
+    btn.textContent = "⏳ Scanning nearby Tokyo places...";
+
+    const centerObj = map.getCenter();
+    const center = { lat: centerObj.lat(), lng: centerObj.lng() };
+    const slot = getActiveSlot();
+
+    // 1. Try Google Places API (New) first
     try {
+      if (typeof google === "undefined") throw new Error("Google Maps not loaded");
       const placesLib = google.maps.places?.Place
         ? google.maps.places
         : await google.maps.importLibrary("places");
-
-      const centerObj = map.getCenter();
-      const center = { lat: centerObj.lat(), lng: centerObj.lng() };
-      const slot = getActiveSlot();
 
       const primaryType = state.category === "cafe" ? "cafe"
                         : state.category === "shop" ? "shopping_mall"
@@ -947,13 +1054,21 @@
       });
 
       renderAll();
-      showToast(added ? `Scanned! Added ${added} places with Tokyo heuristics.` : "No new places found in this spot—try panning.");
-    } catch (err) {
-      console.error("Scan error:", err);
-      const rawMsg = (err?.message || String(err)).slice(0, 120);
-      showToast(`Scan error: ${rawMsg}`);
+      showToast(added ? `Google Scan: Added ${added} nearby Tokyo places!` : "No new places here—try panning.");
+    } catch (googleErr) {
+      // 2. Seamless fallback to live OpenStreetMap Tokyo scanner (zero API key needed!)
+      console.warn("Google Places fallback triggered:", googleErr);
+      try {
+        btn.textContent = "⏳ Scanning Tokyo (OpenStreetMap)...";
+        const added = await scanOpenStreetMapTokyo(center, slot);
+        renderAll();
+        showToast(added ? `Scanned ${added} nearby Tokyo places (OpenStreetMap + Heuristics)!` : "No extra places found here—try panning.");
+      } catch (osmErr) {
+        showToast(`Scan failed: ${osmErr.message}`);
+      }
     } finally {
-      btn.disabled = false; btn.textContent = "🔍 Scan Area (Live Google + Heuristics)";
+      btn.disabled = false;
+      btn.textContent = "🔍 Scan Area (Live Google + Heuristics)";
     }
   }
 
