@@ -8,23 +8,15 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Tokyo Open · Dec 31 & Jan 1</title>
+  <title>Tokyo Open · Dec 30 – Jan 2</title>
 
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #273549;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.16);
-      --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.16);
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.16);
+      --bg: #0f172a; --surface: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+      --green: #10b981; --green-bg: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.16);
+      --red: #ef4444; --red-bg: rgba(239, 68, 68, 0.16);
       --blue: #38bdf8;
-      --purple: #a78bfa;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -38,7 +30,6 @@
 
     #app { position: relative; height: 100dvh; width: 100%; display: flex; flex-direction: column; }
 
-    /* Top Bar */
     .top-bar {
       position: relative; z-index: 20;
       background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(12px);
@@ -46,7 +37,6 @@
       border-bottom: 1px solid rgba(255,255,255,0.08);
       display: flex; flex-direction: column; gap: 7px;
     }
-
     .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .brand { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; }
     .status-dot {
@@ -66,7 +56,6 @@
     .scroll-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
     .scroll-row::-webkit-scrollbar { display: none; }
 
-    /* Time Slot Pills */
     .slot-pill {
       flex: 0 0 auto; background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
       color: var(--muted); border-radius: 11px; padding: 5px 10px; cursor: pointer; text-align: left;
@@ -76,7 +65,6 @@
     .slot-pill.active { background: linear-gradient(135deg, #0ea5e9, #2563eb); border-color: #60a5fa; color: #fff; }
     .slot-pill.active .slot-name { color: #fff; }
 
-    /* Filter Chips */
     .chip {
       flex: 0 0 auto; background: rgba(30, 41, 59, 0.92); color: #cbd5e1;
       border: 1px solid rgba(255,255,255,0.1); border-radius: 999px;
@@ -86,7 +74,6 @@
     .chip.warn-active { background: var(--red-bg); color: #fca5a5; border-color: var(--red); }
     .chip.gold-active { background: var(--amber-bg); color: #fcd34d; border-color: var(--amber); }
 
-    /* Main Stage */
     .stage { position: relative; flex: 1; overflow: hidden; }
     #map { width: 100%; height: 100%; }
 
@@ -125,7 +112,6 @@
       padding: 7px 10px; font-size: 11px; font-weight: 600; cursor: pointer; backdrop-filter: blur(8px);
     }
 
-    /* List View */
     #listView {
       position: absolute; inset: 0; background: var(--bg); z-index: 15;
       overflow-y: auto; padding: 10px 12px calc(85px + var(--safe-bottom));
@@ -156,7 +142,6 @@
       background: rgba(255,255,255,0.07); color: #e2e8f0;
     }
 
-    /* Bottom Sheet */
     .sheet-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 30;
       opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
@@ -167,7 +152,7 @@
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
       background: #131c31; border-top-left-radius: 22px; border-top-right-radius: 22px;
       border-top: 1px solid rgba(255,255,255,0.12);
-      max-height: 85dvh; overflow-y: auto;
+      max-height: 86dvh; overflow-y: auto;
       padding: 10px 16px calc(20px + var(--safe-bottom));
       transform: translateY(105%); transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
       box-shadow: 0 -10px 35px rgba(0,0,0,0.55);
@@ -189,10 +174,11 @@
     .proof-text { font-size: 13px; line-height: 1.45; margin-top: 4px; color: #e2e8f0; }
     .proof-jp { font-size: 11.5px; color: var(--muted); margin-top: 4px; font-style: italic; }
 
-    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .hours-box { background: var(--surface); border-radius: 10px; padding: 9px 10px; border: 1px solid rgba(255,255,255,0.06); }
-    .hours-day { font-size: 10.5px; color: var(--muted); font-weight: 700; }
-    .hours-val { font-size: 12.5px; font-weight: 700; margin-top: 3px; }
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+    .hours-box { background: var(--surface); border-radius: 10px; padding: 8px 10px; border: 1px solid rgba(255,255,255,0.06); }
+    .hours-box.active-day { border-color: var(--blue); background: rgba(56, 189, 248, 0.1); }
+    .hours-day { font-size: 10px; color: var(--muted); font-weight: 700; }
+    .hours-val { font-size: 12px; font-weight: 700; margin-top: 2px; }
 
     .action-row { display: flex; gap: 8px; margin-top: 12px; }
     .primary-btn {
@@ -220,7 +206,6 @@
     }
     .crowd-btn.selected { border-color: var(--blue); background: rgba(56, 189, 248, 0.18); }
 
-    /* Fullscreen Modals (Hub Drawer, Door-Sign Scanner, Hotel Setup) */
     .modal {
       position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.98);
       display: none; flex-direction: column;
@@ -258,17 +243,16 @@
 
     #toast {
       position: fixed; bottom: calc(78px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.96); color: #fff; padding: 9px 15px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.96); color: #fff; padding: 9px 15px; border-radius: 14px;
       font-size: 12px; font-weight: 700; border: 1px solid rgba(255,255,255,0.18);
       z-index: 65; opacity: 0; pointer-events: none; transition: opacity 0.2s;
-      max-width: 92vw; text-align: center;
+      max-width: 92vw; text-align: center; line-height: 1.35;
     }
     #toast.show { opacity: 1; }
   </style>
 </head>
 <body>
 <div id="app">
-  <!-- TOP HEADER -->
   <header class="top-bar">
     <div class="brand-row">
       <div class="brand">
@@ -283,10 +267,8 @@
       </div>
     </div>
 
-    <!-- Time Slot Scrubber -->
     <div class="scroll-row" id="timeSlots"></div>
 
-    <!-- Filters -->
     <div class="scroll-row" id="filterChips">
       <button class="chip active" data-cat="all">All</button>
       <button class="chip" data-cat="food">🍜 Food</button>
@@ -300,7 +282,6 @@
     </div>
   </header>
 
-  <!-- MAP / LIST STAGE -->
   <main class="stage">
     <div id="map"></div>
 
@@ -326,14 +307,12 @@
   </main>
 </div>
 
-<!-- DETAIL BOTTOM SHEET -->
 <div class="sheet-backdrop" id="sheetBackdrop"></div>
 <aside class="bottom-sheet" id="detailSheet">
   <div class="sheet-handle"></div>
   <div id="sheetContent"></div>
 </aside>
 
-<!-- INTEL MODAL (Live Buzz + NYE Trains + Door Signs + Wishlist Export) -->
 <div class="modal" id="intelModal">
   <div style="display:flex; justify-content:space-between; align-items:center;">
     <h2 style="margin:0; font-size:17px;">🗼 Tokyo NYE Intel Hub</h2>
@@ -348,14 +327,13 @@
   <div id="intelBody"></div>
 </div>
 
-<!-- DOOR-SIGN CAMERA SCANNER MODAL -->
 <div class="modal" id="scannerModal">
   <div style="display:flex; justify-content:space-between; align-items:center;">
     <h2 style="margin:0; font-size:17px;">📷 Door-Sign (張り紙) Scanner</h2>
     <button class="close-x" onclick="closeModal('scannerModal')">✕</button>
   </div>
   <p style="font-size:12.5px; color:var(--muted); margin:6px 0 10px;">
-    Snap a photo of any Japanese holiday paper sign on a shop door. AI reads the kanji, translates the Dec 31–Jan 1 hours, and lets you pin it straight onto your map.
+    Snap a photo of any Japanese holiday paper sign on a shop door. AI translates Dec 30 – Jan 2 hours and lets you pin it onto your map.
   </p>
 
   <div class="card-panel">
@@ -375,7 +353,6 @@
   </div>
 </div>
 
-<!-- HOTEL & WALK RADIUS MODAL -->
 <div class="modal" id="hotelModal">
   <div style="display:flex; justify-content:space-between; align-items:center;">
     <h2 style="margin:0; font-size:17px;">🏨 My Hotel & Walk Radius</h2>
@@ -404,160 +381,249 @@
   const GEMINI_VISION_MODEL = "gemini-3.5-flash-lite";
 
   // =========================================================================
-  // 2. TIME SLOTS
+  // 2. TIME SLOTS (Dec 30, Dec 31, Jan 1, Jan 2)
   // =========================================================================
   const TIME_SLOTS = [
+    { id: "dec30_lunch",  day: "dec30", hour: 12.5, dayLabel: "Dec 30", name: "Lunch (12:30)" },
+    { id: "dec30_dinner", day: "dec30", hour: 19.0, dayLabel: "Dec 30", name: "Dinner (19:00)" },
     { id: "dec31_lunch",  day: "dec31", hour: 12.5, dayLabel: "Dec 31", name: "Lunch (12:30)" },
     { id: "dec31_eve",    day: "dec31", hour: 19.0, dayLabel: "Dec 31", name: "Evening (19:00)" },
     { id: "jan1_late",    day: "jan1",  hour: 2.0,  dayLabel: "Jan 1",  name: "After Countdown (2 AM)" },
     { id: "jan1_lunch",   day: "jan1",  hour: 12.5, dayLabel: "Jan 1",  name: "Lunch (12:30)" },
-    { id: "jan1_dinner",  day: "jan1",  hour: 19.0, dayLabel: "Jan 1",  name: "Dinner (19:00)" }
+    { id: "jan1_dinner",  day: "jan1",  hour: 19.0, dayLabel: "Jan 1",  name: "Dinner (19:00)" },
+    { id: "jan2_lunch",   day: "jan2",  hour: 12.5, dayLabel: "Jan 2",  name: "Lunch / Sales (12:30)" },
+    { id: "jan2_dinner",  day: "jan2",  hour: 19.0, dayLabel: "Jan 2",  name: "Dinner (19:00)" }
   ];
 
   // =========================================================================
-  // 3. BUILT-IN TOKYO FALLBACK DATA (Automatically merged with crawled data/venues.json)
+  // 3. BUILT-IN TOKYO DATA (Dec 30 – Jan 2)
   // =========================================================================
   const SEED_VENUES = [
     {
       id: "donki_shibuya", name: "MEGA Don Quijote Shibuya", area: "Shibuya", category: "shop",
       lat: 35.6599, lng: 139.6978, confidence: 95, warmRefuge: false, hasAtm: true,
       sourceType: "Annual Operating Pattern",
-      proof: "Flagship 24-hour store. Historically open 24/7 straight through Dec 31 and Jan 1.",
+      proof: "Flagship 24-hour store. Historically open 24/7 straight through Dec 30 – Jan 2.",
       proofJp: "年末年始も24時間営業", gotchas: ["24 Hours", "Tax-Free Busy"],
-      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+      schedule: {
+        dec30: { open: 0, close: 24, label: "Open 24h" },
+        dec31: { open: 0, close: 24, label: "Open 24h" },
+        jan1:  { open: 0, close: 24, label: "Open 24h" },
+        jan2:  { open: 0, close: 24, label: "Open 24h" }
+      }
     },
     {
       id: "ichiran_shinjuku", name: "Ichiran Ramen (Shinjuku Central East)", area: "Shinjuku", category: "food",
       lat: 35.6908, lng: 139.7026, confidence: 90, warmRefuge: true, hasAtm: false,
       sourceType: "Chain Holiday Pattern",
-      proof: "Central hub Ichiran branches typically stay open Dec 31 & Jan 1. Expect 45–90 min lines.",
+      proof: "Central hub Ichiran branches stay open all New Year week. Expect 45–90 min lines Jan 1–2.",
       proofJp: "年末年始営業（混雑注意）", gotchas: ["Long Wait Likely", "Solo Booths"],
-      schedule: { dec31: { open: 10, close: 28, label: "10:00 – 04:00" }, jan1: { open: 10, close: 28, label: "10:00 – 04:00" } }
+      schedule: {
+        dec30: { open: 10, close: 28, label: "10:00 – 04:00" },
+        dec31: { open: 10, close: 28, label: "10:00 – 04:00" },
+        jan1:  { open: 10, close: 28, label: "10:00 – 04:00" },
+        jan2:  { open: 10, close: 28, label: "10:00 – 04:00" }
+      }
     },
     {
       id: "sushizanmai_tsukiji", name: "Sushizanmai Main Branch (Tsukiji)", area: "Tsukiji / Ginza", category: "food",
       lat: 35.6656, lng: 139.7706, confidence: 92, warmRefuge: true, hasAtm: false,
       sourceType: "Famous Tokyo Exception",
       proof: "While Toyosu Fish Market closes Dec 31–Jan 4, Sushizanmai Main famously stays open 24h.",
-      proofJp: "年中無休・24時間営業", gotchas: ["24 Hours", "Rare Jan 1 Sushi"],
-      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+      proofJp: "年中無休・24時間営業", gotchas: ["24 Hours", "Rare Jan 1–2 Sushi"],
+      schedule: {
+        dec30: { open: 0, close: 24, label: "Open 24h" },
+        dec31: { open: 0, close: 24, label: "Open 24h" },
+        jan1:  { open: 0, close: 24, label: "Open 24h" },
+        jan2:  { open: 0, close: 24, label: "Open 24h" }
+      }
     },
     {
       id: "thermaeyu_shinjuku", name: "Thermae-Yu Natural Onsen & Spa", area: "Kabukicho, Shinjuku", category: "24h",
       lat: 35.6942, lng: 139.7056, confidence: 93, warmRefuge: true, hasAtm: false,
       sourceType: "24h Warm Refuge / Super Sento",
-      proof: "Open 24h through NYE & Jan 1—warm baths, reclining lounges, and phone charging at 3 AM.",
+      proof: "Open 24h all New Year week—warm baths, reclining lounges, and phone charging.",
       proofJp: "年末年始24時間営業（特定日割増あり）", gotchas: ["Warm Refuge", "Holiday Surcharge", "No Tattoos"],
-      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+      schedule: {
+        dec30: { open: 0, close: 24, label: "Open 24h" },
+        dec31: { open: 0, close: 24, label: "Open 24h" },
+        jan1:  { open: 0, close: 24, label: "Open 24h" },
+        jan2:  { open: 0, close: 24, label: "Open 24h" }
+      }
     },
     {
       id: "kaikatsu_shinjuku", name: "Kaikatsu Club 24h Manga/Net Cafe", area: "Shinjuku West", category: "24h",
       lat: 35.6919, lng: 139.6968, confidence: 94, warmRefuge: true, hasAtm: false,
       sourceType: "24h Warm Refuge",
-      proof: "Private heated booths, free soft drinks/ice cream, Wi-Fi, and power outlets all night on NYE.",
-      proofJp: "24時間年中無休（年末年始パック料金あり）", gotchas: ["Warm Refuge", "Passport Needed for Registration"],
-      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+      proof: "Private heated booths, free soft drinks, Wi-Fi, and power outlets 24/7.",
+      proofJp: "24時間年中無休（年末年始パック料金あり）", gotchas: ["Warm Refuge", "Passport Needed"],
+      schedule: {
+        dec30: { open: 0, close: 24, label: "Open 24h" },
+        dec31: { open: 0, close: 24, label: "Open 24h" },
+        jan1:  { open: 0, close: 24, label: "Open 24h" },
+        jan2:  { open: 0, close: 24, label: "Open 24h" }
+      }
     },
     {
-      id: "karaokekan_shibuya", name: "Karaoke-kan Shibuya Main (24h/Late)", area: "Shibuya", category: "24h",
+      id: "karaokekan_shibuya", name: "Karaoke-kan Shibuya Main (Late Night)", area: "Shibuya", category: "24h",
       lat: 35.6602, lng: 139.6992, confidence: 91, warmRefuge: true, hasAtm: false,
       sourceType: "24h Warm Refuge",
-      proof: "Heated private rooms open till 5 AM after Shibuya countdown—classic Tokyo way to wait for first train.",
-      proofJp: "年末年始特別料金・朝5時まで営業", gotchas: ["Warm Refuge", "Special NYE Rates"],
-      schedule: { dec31: { open: 11, close: 29, label: "11:00 – 05:00" }, jan1: { open: 11, close: 29, label: "11:00 – 05:00" } }
+      proof: "Heated private rooms open till 5 AM—classic way to wait for first train after NYE.",
+      proofJp: "年末年始特別料金・朝5時まで営業", gotchas: ["Warm Refuge", "Special Holiday Rates"],
+      schedule: {
+        dec30: { open: 11, close: 29, label: "11:00 – 05:00" },
+        dec31: { open: 11, close: 29, label: "11:00 – 05:00" },
+        jan1:  { open: 11, close: 29, label: "11:00 – 05:00" },
+        jan2:  { open: 11, close: 29, label: "11:00 – 05:00" }
+      }
     },
     {
       id: "seven_shibuya_street", name: "7-Eleven Shibuya Center-Gai (7-Bank ATM)", area: "Shibuya", category: "24h",
       lat: 35.6606, lng: 139.6990, confidence: 96, warmRefuge: false, hasAtm: true,
       sourceType: "Street-Level Konbini + Foreign Card ATM",
-      proof: "24/7 street-level Konbini with English 7-Bank ATM for cash-only Hatsumode shrine stalls.",
-      proofJp: "24時間営業・セブン銀行ATM設置", gotchas: ["Foreign Card ATM", "24 Hours", "Hot Food"],
-      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+      proof: "24/7 street-level Konbini with English 7-Bank ATM for cash-only shrine stalls.",
+      proofJp: "24時間営業・セブン銀行ATM設置", gotchas: ["Foreign Card ATM", "24 Hours"],
+      schedule: {
+        dec30: { open: 0, close: 24, label: "Open 24h" },
+        dec31: { open: 0, close: 24, label: "Open 24h" },
+        jan1:  { open: 0, close: 24, label: "Open 24h" },
+        jan2:  { open: 0, close: 24, label: "Open 24h" }
+      }
     },
     {
       id: "seven_asakusa_atm", name: "7-Eleven Asakusa Kaminarimon (7-Bank ATM)", area: "Asakusa", category: "24h",
       lat: 35.7109, lng: 139.7966, confidence: 96, warmRefuge: false, hasAtm: true,
       sourceType: "Street-Level Konbini + Foreign Card ATM",
-      proof: "Right by Senso-ji entrance—grab cash here before walking into cash-only Nakamise street food stalls.",
+      proof: "Right by Senso-ji entrance—grab cash here before walking into cash-only street stalls.",
       proofJp: "雷門近く・24時間営業・ATMあり", gotchas: ["Foreign Card ATM", "Near Senso-ji"],
-      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+      schedule: {
+        dec30: { open: 0, close: 24, label: "Open 24h" },
+        dec31: { open: 0, close: 24, label: "Open 24h" },
+        jan1:  { open: 0, close: 24, label: "Open 24h" },
+        jan2:  { open: 0, close: 24, label: "Open 24h" }
+      }
     },
     {
       id: "sensoji_asakusa", name: "Senso-ji Temple & Nakamise Food Stalls", area: "Asakusa", category: "food",
       lat: 35.7148, lng: 139.7967, confidence: 98, warmRefuge: false, hasAtm: false,
       sourceType: "Hatsumode Shrine Corridor",
-      proof: "Major New Year visit spot—grounds & yatai food stalls operate past midnight into Jan 1.",
-      proofJp: "初詣参拝・屋台営業", gotchas: ["Cash Only Stalls", "Extreme Crowds", "Cell Signal Drops"],
-      schedule: { dec31: { open: 6, close: 29, label: "Open overnight" }, jan1: { open: 0, close: 22, label: "Open all day" } }
+      proof: "Peak Hatsumode crowds Jan 1–3. Grounds & street food yatai run continuously from NYE through Jan 2.",
+      proofJp: "初詣参拝・屋台営業（三が日混雑）", gotchas: ["Cash Only Stalls", "Extreme Crowds Jan 1–2"],
+      schedule: {
+        dec30: { open: 9, close: 18, label: "09:00 – 18:00 (Shops)" },
+        dec31: { open: 6, close: 29, label: "Open overnight" },
+        jan1:  { open: 0, close: 22, label: "Open all day" },
+        jan2:  { open: 8, close: 20, label: "08:00 – 20:00 (Very busy)" }
+      }
     },
     {
       id: "skytree_solamachi", name: "Tokyo Solamachi (Skytree Town)", area: "Sumida / Asakusa", category: "shop",
       lat: 35.7101, lng: 139.8107, confidence: 92, warmRefuge: false, hasAtm: true,
       sourceType: "Tourist Complex Schedule",
-      proof: "Major tourist mall stays open Jan 1 with food court & lucky bags. Shortened hours on Dec 31.",
-      proofJp: "12/31短縮営業、1/1元日営業", gotchas: ["Early Close Dec 31", "Lucky Bags Jan 1"],
-      schedule: { dec31: { open: 10, close: 20, label: "10:00 – 20:00" }, jan1: { open: 10, close: 21, label: "10:00 – 21:00" } }
+      proof: "Open all 4 days including Jan 1 & Jan 2 lucky-bag sales. Shortened hours on Dec 31.",
+      proofJp: "12/31短縮営業、1/1・1/2元日初売り営業", gotchas: ["Early Close Dec 31", "Lucky Bags Jan 1–2"],
+      schedule: {
+        dec30: { open: 10, close: 21, label: "10:00 – 21:00" },
+        dec31: { open: 10, close: 20, label: "10:00 – 20:00" },
+        jan1:  { open: 10, close: 21, label: "10:00 – 21:00" },
+        jan2:  { open: 10, close: 21, label: "10:00 – 21:00" }
+      }
     },
     {
       id: "keio_plaza_jurin", name: "All-Day Dining Jurin (Keio Plaza Hotel)", area: "West Shinjuku", category: "food",
       lat: 35.6897, lng: 139.6941, confidence: 94, warmRefuge: false, hasAtm: false,
       sourceType: "Hotel Dining Heuristic",
-      proof: "Major hotel restaurant—open Dec 31 & Jan 1. Special holiday buffet/menu pricing applies.",
+      proof: "Major hotel restaurant—open Dec 30 – Jan 2. Special holiday buffet/menu pricing applies Jan 1–3.",
       proofJp: "ホテル内レストラン・年末年始営業", gotchas: ["Holiday Pricing", "Service Charge +15%"],
-      schedule: { dec31: { open: 6.5, close: 22, label: "06:30 – 22:00" }, jan1: { open: 6.5, close: 22, label: "06:30 – 22:00" } }
+      schedule: {
+        dec30: { open: 6.5, close: 22, label: "06:30 – 22:00" },
+        dec31: { open: 6.5, close: 22, label: "06:30 – 22:00" },
+        jan1:  { open: 6.5, close: 22, label: "06:30 – 22:00" },
+        jan2:  { open: 6.5, close: 22, label: "06:30 – 22:00" }
+      }
     },
     {
       id: "imperial_parkside", name: "Parkside Diner (Imperial Hotel Tokyo)", area: "Hibiya / Ginza", category: "cafe",
       lat: 35.6725, lng: 139.7586, confidence: 95, warmRefuge: false, hasAtm: false,
       sourceType: "Hotel Dining Heuristic",
-      proof: "Reliable classic diner in Ginza/Hibiya when department stores close on Jan 1.",
-      proofJp: "帝国ホテル内・元日営業", gotchas: ["Upscale Pricing", "Holiday Service Fee"],
-      schedule: { dec31: { open: 7, close: 22, label: "07:00 – 22:00" }, jan1: { open: 7, close: 22, label: "07:00 – 22:00" } }
+      proof: "Reliable classic diner in Ginza/Hibiya all through New Year week.",
+      proofJp: "帝国ホテル内・年末年始営業", gotchas: ["Upscale Pricing", "Holiday Service Fee"],
+      schedule: {
+        dec30: { open: 7, close: 22, label: "07:00 – 22:00" },
+        dec31: { open: 7, close: 22, label: "07:00 – 22:00" },
+        jan1:  { open: 7, close: 22, label: "07:00 – 22:00" },
+        jan2:  { open: 7, close: 22, label: "07:00 – 22:00" }
+      }
     },
     {
       id: "matsuya_kabukicho", name: "Matsuya Gyudon (Kabukicho Street-Level)", area: "Shinjuku", category: "food",
       lat: 35.6936, lng: 139.7013, confidence: 88, warmRefuge: true, hasAtm: false,
       sourceType: "Street-Level 24h Chain",
-      proof: "Standalone street-level gyudon shop—fast, hot meal at 2 AM after countdown.",
+      proof: "Standalone street-level gyudon shop—fast, hot meal anytime Dec 30 – Jan 2.",
       proofJp: "24時間営業（路面店）", gotchas: ["24 Hours", "Budget Friendly"],
-      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+      schedule: {
+        dec30: { open: 0, close: 24, label: "Open 24h" },
+        dec31: { open: 0, close: 24, label: "Open 24h" },
+        jan1:  { open: 0, close: 24, label: "Open 24h" },
+        jan2:  { open: 0, close: 24, label: "Open 24h" }
+      }
     },
     {
       id: "divercity_odaiba", name: "DiverCity Tokyo Plaza (Odaiba)", area: "Odaiba", category: "shop",
       lat: 35.6251, lng: 139.7755, confidence: 91, warmRefuge: false, hasAtm: true,
       sourceType: "Tourist Complex Schedule",
-      proof: "Odaiba waterfront malls stay open on Jan 1 while central department stores close.",
-      proofJp: "12/31短縮営業・元日営業", gotchas: ["Early Close Dec 31", "Large Food Court"],
-      schedule: { dec31: { open: 10, close: 19, label: "10:00 – 19:00" }, jan1: { open: 10, close: 21, label: "10:00 – 21:00" } }
+      proof: "Odaiba waterfront malls stay open every day including Jan 1 & Jan 2.",
+      proofJp: "12/31短縮営業・1/1〜通常営業", gotchas: ["Early Close Dec 31", "Large Food Court"],
+      schedule: {
+        dec30: { open: 10, close: 21, label: "10:00 – 21:00" },
+        dec31: { open: 10, close: 19, label: "10:00 – 19:00" },
+        jan1:  { open: 10, close: 21, label: "10:00 – 21:00" },
+        jan2:  { open: 10, close: 21, label: "10:00 – 21:00" }
+      }
     },
     {
       id: "kanda_matsuya_soba", name: "Kanda Matsuya (Historic Soba)", area: "Kanda / Chiyoda", category: "food",
       lat: 35.6966, lng: 139.7686, confidence: 95, warmRefuge: false, hasAtm: false,
       sourceType: "The Soba Paradox",
-      proof: "Open & slammed Dec 31 for Toshikoshi Soba (closes when sold out), CLOSED Jan 1–3.",
-      proofJp: "12/31売切次第終了、1/1〜1/3休業", gotchas: ["Sells Out Dec 31", "CLOSED Jan 1"],
-      schedule: { dec31: { open: 11, close: 18, label: "11:00 – ~18:00 (Sells out!)" }, jan1: { closed: true, label: "CLOSED (Jan 1–3)" } }
+      proof: "Open Dec 30 & packed Dec 31 for Toshikoshi Soba (sells out early), then CLOSED Jan 1–3.",
+      proofJp: "12/31売切次第終了、1/1〜1/3休業", gotchas: ["Sells Out Dec 31", "CLOSED Jan 1–3"],
+      schedule: {
+        dec30: { open: 11, close: 20, label: "11:00 – 20:00" },
+        dec31: { open: 11, close: 18, label: "11:00 – ~18:00 (Sells out!)" },
+        jan1:  { closed: true, label: "CLOSED (Jan 1–3)" },
+        jan2:  { closed: true, label: "CLOSED (Jan 1–3)" }
+      }
     },
     {
       id: "isetan_shinjuku", name: "Isetan Shinjuku Department Store", area: "Shinjuku", category: "shop",
       lat: 35.6916, lng: 139.7046, confidence: 97, warmRefuge: false, hasAtm: false,
-      sourceType: "Parent-Building Closure Rule",
-      proof: "Closes early Dec 31 (~17:00) and CLOSED all day Jan 1—including every cafe inside.",
-      proofJp: "12/31は17時閉店、1/1全館休業", gotchas: ["Parent Building Closed Jan 1"],
-      schedule: { dec31: { open: 10, close: 17, label: "10:00 – 17:00" }, jan1: { closed: true, label: "CLOSED ALL DAY" } }
+      sourceType: "Department Store Hatsuuri Rule",
+      proof: "Normal Dec 30, early close Dec 31 (~17:00), CLOSED Jan 1, then REOPENS Jan 2 for massive Hatsuuri New Year sales!",
+      proofJp: "12/31 17時閉店、1/1休業、1/2初売り", gotchas: ["Closed Jan 1", "Huge Jan 2 Sales Crowd"],
+      schedule: {
+        dec30: { open: 10, close: 20, label: "10:00 – 20:00" },
+        dec31: { open: 10, close: 17, label: "10:00 – 17:00" },
+        jan1:  { closed: true, label: "CLOSED ALL DAY" },
+        jan2:  { open: 10, close: 18, label: "10:00 – 18:00 (Hatsuuri!)" }
+      }
     },
     {
       id: "marugame_shinjuku", name: "Marugame Seimen Udon (Chain Trap)", area: "Shinjuku", category: "food",
       lat: 35.6929, lng: 139.6989, confidence: 90, warmRefuge: false, hasAtm: false,
       sourceType: "Work-Style Reform Closure",
-      proof: "Modern chain closure: Marugame Seimen & Royal Host typically close Jan 1 for staff welfare.",
-      proofJp: "元日休業対象チェーン", gotchas: ["Chain Closed Jan 1"],
-      schedule: { dec31: { open: 11, close: 16, label: "11:00 – ~16:00" }, jan1: { closed: true, label: "CLOSED (Jan 1–2)" } }
+      proof: "Open Dec 30, shortened Dec 31, CLOSED BOTH Jan 1 & Jan 2 for staff holiday (reopens Jan 3).",
+      proofJp: "1/1〜1/2休業（1/3より営業）", gotchas: ["Closed Jan 1 & Jan 2"],
+      schedule: {
+        dec30: { open: 11, close: 22, label: "11:00 – 22:00" },
+        dec31: { open: 11, close: 16, label: "11:00 – ~16:00" },
+        jan1:  { closed: true, label: "CLOSED (Jan 1–2)" },
+        jan2:  { closed: true, label: "CLOSED (Jan 1–2)" }
+      }
     }
   ];
 
   // =========================================================================
-  // 4. STATE & LOCALSTORAGE
+  // 4. STATE & STORAGE
   // =========================================================================
   const state = {
     slotId: "jan1_lunch",
@@ -579,32 +645,31 @@
     hotel: JSON.parse(localStorage.getItem("tky_hotel_v2") || "null")
   };
 
-  let map = null;
-  let markers = [];
-  let userLocationMarker = null;
-  let hotelOverlays = [];
+  let map = null, markers = [], userLocationMarker = null, hotelOverlays = [];
 
   // =========================================================================
-  // 5. LOAD CRAWLED JSON FILES + REGISTER OFFLINE SERVICE WORKER
+  // 5. LOAD CRAWLED JSON + SERVICE WORKER
   // =========================================================================
   async function loadCrawledData() {
     const [vRes, bRes, tRes] = await Promise.allSettled([
-      fetch("./data/venues.json"),
-      fetch("./data/buzz.json"),
-      fetch("./data/trains.json")
+      fetch("./data/venues.json"), fetch("./data/buzz.json"), fetch("./data/trains.json")
     ]);
-
     const mergedMap = new Map(SEED_VENUES.map(v => [v.id, v]));
 
     if (vRes.status === "fulfilled" && vRes.value.ok) {
       try {
         const data = await vRes.value.json();
-        (data.venues || []).forEach(v => mergedMap.set(v.id, v));
+        (data.venues || []).forEach(v => {
+          // Ensure dec30/jan2 exist even on older venues.json entries
+          v.schedule = v.schedule || {};
+          if (!v.schedule.dec30) v.schedule.dec30 = { open: 10, close: 21, label: "Normal hours (verify)" };
+          if (!v.schedule.jan2)  v.schedule.jan2  = { open: 10, close: 21, label: "Likely open (verify)" };
+          mergedMap.set(v.id, v);
+        });
         state.lastCrawled = data.updated_at || null;
-      } catch (e) { console.warn("venues.json parse skipped", e); }
+      } catch {}
     }
 
-    // Merge user's locally scanned door-sign / custom venues
     state.customVenues.forEach(v => mergedMap.set(v.id, v));
     state.venues = Array.from(mergedMap.values());
 
@@ -614,31 +679,23 @@
     if (tRes.status === "fulfilled" && tRes.value.ok) {
       try { state.trains = await tRes.value.json(); } catch {}
     }
-
     renderAll();
   }
 
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    });
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   }
 
   function updateOnlineBadge() {
     const el = document.getElementById("netBadge");
-    if (!navigator.onLine) {
-      el.textContent = "Offline Cached";
-      el.classList.add("offline");
-    } else {
-      el.textContent = state.lastCrawled ? "Crawled" : "Live";
-      el.classList.remove("offline");
-    }
+    if (!navigator.onLine) { el.textContent = "Offline"; el.classList.add("offline"); }
+    else { el.textContent = state.lastCrawled ? "Crawled" : "Live"; el.classList.remove("offline"); }
   }
   window.addEventListener("online", updateOnlineBadge);
   window.addEventListener("offline", updateOnlineBadge);
 
   // =========================================================================
-  // 6. TOKYO HEURISTICS SCORER (For Live Google Places API New Results)
+  // 6. TOKYO HEURISTICS SCORER (Dec 30, Dec 31, Jan 1, Jan 2)
   // =========================================================================
   function scoreLiveGooglePlace(place, slot) {
     const name = (place.name || "").toLowerCase();
@@ -646,51 +703,64 @@
     const vicinity = (place.vicinity || "").toLowerCase();
     const text = `${name} ${vicinity}`;
 
-    let confidence = 45, statusOverride = null, warmRefuge = false, hasAtm = false;
-    let reason = "No verified holiday notice yet. Verify Instagram or door sign before walking far.";
+    let confidence = slot.day === "dec30" ? 80 : slot.day === "jan2" ? 68 : 48;
+    let dec31Closed = false, jan1Closed = false, jan2Closed = false;
+    let warmRefuge = false, hasAtm = false;
+    let reason = slot.day === "dec30"
+      ? "Dec 30: Most shops & restaurants are still open before the Dec 31 evening cliff (small family shops & museums may already close)."
+      : slot.day === "jan2"
+      ? "Jan 2: Major malls & many chains reopen for Hatsuuri sales, while independent shops often remain closed until Jan 4."
+      : "No verified holiday notice yet. Verify Instagram or door sign before walking far.";
     const gotchas = ["Live Google Scan"];
 
-    const closedChains = ["royal host", "ロイヤルホスト", "marugame", "丸亀製麺", "fuji soba", "富士そば", "isetan", "伊勢丹", "mitsukoshi", "三越", "takashimaya", "高島屋", "seibu", "西武", "daimaru", "大丸"];
-    if (closedChains.some(k => text.includes(k))) {
-      if (slot.day === "jan1") {
-        confidence = 15; statusOverride = "closed";
-        reason = "Heuristic warning: This chain or department store typically closes on Jan 1 (元日休業).";
-        gotchas.push("High Jan 1 Closure Risk");
-      } else {
-        confidence = 75;
-        reason = "Usually open Dec 31 daytime, but closes early around 15:00–18:00.";
-        gotchas.push("Early Close Dec 31");
-      }
+    const deptStores = ["isetan", "伊勢丹", "mitsukoshi", "三越", "takashimaya", "高島屋", "seibu", "西武", "daimaru", "大丸"];
+    const multiDayClosedChains = ["marugame", "丸亀製麺", "fuji soba", "富士そば"];
+    const jan1OnlyClosed = ["royal host", "ロイヤルホスト"];
+
+    if (deptStores.some(k => text.includes(k))) {
+      jan1Closed = true;
+      confidence = slot.day === "jan1" ? 10 : 88;
+      reason = "Department Store Rule: Open Dec 30, early close Dec 31 (~17:00), CLOSED Jan 1, reopens Jan 2 for massive Hatsuuri sales!";
+      gotchas.push("Closed Jan 1", "Jan 2 Sales");
+    } else if (multiDayClosedChains.some(k => text.includes(k))) {
+      jan1Closed = true; jan2Closed = true;
+      confidence = (slot.day === "jan1" || slot.day === "jan2") ? 15 : 80;
+      reason = "Modern Chain Closure: Historically closes early Dec 31 and stays CLOSED both Jan 1 & Jan 2.";
+      gotchas.push("Closed Jan 1–2");
+    } else if (jan1OnlyClosed.some(k => text.includes(k))) {
+      dec31Closed = true; jan1Closed = true;
+      confidence = (slot.day === "dec31" || slot.day === "jan1") ? 15 : 82;
+      reason = "Work-Style Reform Chain: Historically closes Dec 31 & Jan 1, reopens Jan 2.";
+      gotchas.push("Closed Dec 31–Jan 1");
     } else if (text.includes("soba") || text.includes("そば") || text.includes("蕎麦")) {
-      if (slot.day === "dec31" && slot.hour < 18) {
-        confidence = 84; reason = "Soba Paradox: Open Dec 31 for Toshikoshi Soba, sells out early!";
-        gotchas.push("Dec 31 Soba Rush");
-      } else {
-        confidence = 20; statusOverride = "closed";
-        reason = "Soba Paradox: Most independent soba shops close early Dec 31 evening and stay closed Jan 1–3.";
-      }
+      jan1Closed = true; jan2Closed = true;
+      confidence = (slot.day === "dec30" || (slot.day === "dec31" && slot.hour < 18)) ? 85 : 20;
+      reason = "Soba Paradox: Slammed Dec 30–31 for Toshikoshi Soba (sells out early!), then usually CLOSED Jan 1–3.";
+      gotchas.push("Dec 31 Soba Rush", "Closed Jan 1–3");
     } else if (types.includes("lodging") || text.includes("hotel") || text.includes("ホテル")) {
-      confidence = 86; reason = "Hotel Heuristic: Hotel restaurants & lounges stay open Dec 31 & Jan 1.";
+      confidence = 88; reason = "Hotel Heuristic: Major hotel restaurants & lounges operate all through Dec 30 – Jan 2.";
       gotchas.push("Holiday Fee Likely");
     } else if (types.includes("convenience_store") || ["7-eleven", "familymart", "lawson", "don quijote", "セブン", "ファミマ", "ローソン"].some(k => text.includes(k))) {
-      confidence = 90; hasAtm = true;
-      reason = "24/7 Street-Level Anchor: Open unless trapped inside a closed office tower.";
+      confidence = 91; hasAtm = true;
+      reason = "24/7 Street-Level Anchor: Open all 4 days unless trapped inside a closed office tower.";
       gotchas.push("24h Anchor", "Likely ATM");
-    } else if (["yoshinoya", "吉野家", "matsuya", "松屋", "sukiya", "すき家", "mcdonald", "ichiran", "一蘭", "karaoke", "カラオケ", "big echo", "kaikatsu", "快活", "sento", "onsen", "温泉", "湯"].some(k => text.includes(k))) {
-      confidence = 83; warmRefuge = true;
-      reason = "Resilient 24h / Warm Refuge Heuristic: Historically open Dec 31 & Jan 1 in central Tokyo.";
+    } else if (["yoshinoya", "吉野家", "matsuya", "松屋", "sukiya", "すき家", "mcdonald", "ichiran", "一蘭", "karaoke", "カラオケ", "kaikatsu", "快活", "sento", "onsen", "温泉"].some(k => text.includes(k))) {
+      confidence = 84; warmRefuge = true;
+      reason = "Resilient 24h / Warm Refuge Heuristic: Historically operates all through Dec 30 – Jan 2.";
       gotchas.push("Warm Refuge");
     } else if (["indian", "curry", "nepali", "kebab", "korean", "韓国", "chinese", "中華", "thai", "burger", "pizza"].some(k => text.includes(k))) {
-      confidence = 72; reason = "Foreign-Owned Dining Heuristic: Non-Japanese restaurants stay open on Jan 1 far more often.";
+      confidence = 76; reason = "Non-Japanese Dining Heuristic: Much higher odds of staying open Jan 1–2.";
     } else if (text.includes("sushi") || text.includes("寿司") || text.includes("すし")) {
-      confidence = 30; reason = "Toyosu Market closes Dec 31–Jan 4, so most independent sushi spots close too.";
-      gotchas.push("Toyosu Closure Risk");
+      jan1Closed = true; jan2Closed = true;
+      confidence = slot.day === "dec30" ? 78 : 28;
+      reason = "Toyosu Fish Market closes Dec 31–Jan 4, so most independent sushi spots close Jan 1–4.";
+      gotchas.push("Toyosu Closed Dec 31–Jan 4");
     }
 
     if (/(b1|b2|\d+f|tower|building|ビル|station|lumine|atre|ルミネ|アトレ|parco)/i.test(text)) {
-      confidence = Math.max(20, confidence - 18);
+      if (slot.day === "jan1") confidence = Math.max(20, confidence - 18);
       gotchas.push("⚠️ Inside Larger Building");
-      reason += " Inside a larger building—inherits parent building closure.";
+      reason += " Inside a larger building—inherits building holiday hours.";
     }
 
     let category = "food";
@@ -702,18 +772,18 @@
       id: `gplace_${place.place_id}`, name: place.name, area: place.vicinity || "Tokyo (Live Scan)",
       category, lat: place.geometry.location.lat(), lng: place.geometry.location.lng(),
       confidence, warmRefuge, hasAtm, sourceType: "Tokyo Heuristic (Live Google Place)",
-      proof: reason, proofJp: "Live Places API scan", gotchas, isLiveScan: true,
+      proof: reason, proofJp: "Live Places API (New) scan", gotchas, isLiveScan: true,
       schedule: {
-        dec31: { open: 10, close: 21, label: "Heuristic estimate · Check door/IG" },
-        jan1: statusOverride === "closed"
-          ? { closed: true, label: "Likely CLOSED Jan 1 (Heuristic)" }
-          : { open: 11, close: 21, label: "Heuristic estimate · Check door/IG" }
+        dec30: { open: 10, close: 22, label: "Likely open · Normal hours" },
+        dec31: dec31Closed ? { closed: true, label: "Likely CLOSED Dec 31" } : { open: 10, close: 20, label: "Likely early close · Check door" },
+        jan1:  jan1Closed  ? { closed: true, label: "Likely CLOSED Jan 1" }  : { open: 11, close: 21, label: "Heuristic estimate · Check door" },
+        jan2:  jan2Closed  ? { closed: true, label: "Likely CLOSED Jan 2" }  : { open: 10, close: 21, label: "Likely open (Jan 2 sales/hours)" }
       }
     };
   }
 
   // =========================================================================
-  // 7. DISTANCE, EVALUATION & PLAN B ENGINE
+  // 7. DISTANCE, EVALUATION & PLAN B
   // =========================================================================
   function calcDistMeters(lat1, lon1, lat2, lon2) {
     const R = 6371000, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
@@ -722,6 +792,10 @@
   }
 
   function getActiveSlot() { return TIME_SLOTS.find(s => s.id === state.slotId) || TIME_SLOTS[0]; }
+
+  function getDaySched(venue, day) {
+    return venue.schedule?.[day] || { open: 10, close: 21, label: "Verify hours" };
+  }
 
   function evaluateVenue(venue, slot) {
     const report = state.userReports[`${venue.id}__${slot.day}`];
@@ -733,12 +807,12 @@
 
     let isWithin = false;
     if (slot.id === "jan1_late") {
-      const d31 = venue.schedule.dec31, j1 = venue.schedule.jan1;
+      const d31 = getDaySched(venue, "dec31"), j1 = getDaySched(venue, "jan1");
       isWithin = (!d31.closed && (d31.close >= 26 || (d31.open === 0 && d31.close === 24)))
               || (!j1.closed && j1.open <= 2);
     } else {
-      const s = venue.schedule[slot.day];
-      if (s && !s.closed) isWithin = (s.open === 0 && s.close === 24) || (slot.hour >= s.open && slot.hour < s.close);
+      const s = getDaySched(venue, slot.day);
+      if (!s.closed) isWithin = (s.open === 0 && s.close === 24) || (slot.hour >= s.open && slot.hour < s.close);
     }
 
     if (!isWithin) return { state: "closed", confidence: 0, label: "Closed at this time" };
@@ -775,7 +849,7 @@
   }
 
   // =========================================================================
-  // 8. GOOGLE MAPS & HOTEL WALK RADIUS OVERLAY
+  // 8. GOOGLE MAPS & HOTEL WALK RADIUS
   // =========================================================================
   function createPinIcon(status, isStarred) {
     const color = status === "open" ? "#10b981" : status === "likely" ? "#f59e0b" : "#ef4444";
@@ -807,18 +881,10 @@
     hotelOverlays.forEach(o => o.setMap(null));
     hotelOverlays = [];
     if (!map || !state.hotel || typeof google === "undefined") return;
-
     const pos = { lat: state.hotel.lat, lng: state.hotel.lng };
-    const m = new google.maps.Marker({
-      position: pos, map, title: `Hotel: ${state.hotel.name}`,
-      label: { text: "🏨", fontSize: "18px" }
-    });
-    const c15 = new google.maps.Circle({
-      map, center: pos, radius: 1200, strokeColor: "#38bdf8", strokeOpacity: 0.7, strokeWeight: 1.5, fillColor: "#38bdf8", fillOpacity: 0.09, clickable: false
-    });
-    const c30 = new google.maps.Circle({
-      map, center: pos, radius: 2400, strokeColor: "#a78bfa", strokeOpacity: 0.5, strokeWeight: 1.2, fillColor: "#a78bfa", fillOpacity: 0.04, clickable: false
-    });
+    const m = new google.maps.Marker({ position: pos, map, title: `Hotel: ${state.hotel.name}`, label: { text: "🏨", fontSize: "18px" } });
+    const c15 = new google.maps.Circle({ map, center: pos, radius: 1200, strokeColor: "#38bdf8", strokeOpacity: 0.7, strokeWeight: 1.5, fillColor: "#38bdf8", fillOpacity: 0.09, clickable: false });
+    const c30 = new google.maps.Circle({ map, center: pos, radius: 2400, strokeColor: "#a78bfa", strokeOpacity: 0.5, strokeWeight: 1.2, fillColor: "#a78bfa", fillOpacity: 0.04, clickable: false });
     hotelOverlays.push(m, c15, c30);
   }
 
@@ -837,27 +903,33 @@
   }
 
   // =========================================================================
-  // 9. LIVE SCAN (Google Places API New — 5,000 Free Pro-Tier Scans/Month)
+  // 9. LIVE AREA SCAN (Fixed Places API New + Clear Diagnostics)
   // =========================================================================
   async function scanCurrentArea() {
-    if (!map || typeof google === "undefined") return showToast("Add your Google Maps API key to use Live Scan.");
+    if (!map || typeof google === "undefined") return showToast("Map not loaded yet — check your Google Maps API key.");
     const btn = document.getElementById("scanAreaBtn");
     btn.disabled = true; btn.textContent = "⏳ Scanning nearby places...";
 
     try {
-      const { Place, SearchNearbyRankPreference } = await google.maps.importLibrary("places");
+      const placesLib = google.maps.places?.Place
+        ? google.maps.places
+        : await google.maps.importLibrary("places");
+
+      const centerObj = map.getCenter();
+      const center = { lat: centerObj.lat(), lng: centerObj.lng() };
       const slot = getActiveSlot();
+
       const primaryType = state.category === "cafe" ? "cafe"
                         : state.category === "shop" ? "shopping_mall"
-                        : state.category === "24h" || state.onlyAtm ? "convenience_store"
+                        : (state.category === "24h" || state.onlyAtm) ? "convenience_store"
                         : "restaurant";
 
-      const { places } = await Place.searchNearby({
+      const { places } = await placesLib.Place.searchNearby({
         fields: ["id", "displayName", "location", "formattedAddress", "types"],
-        locationRestriction: { center: map.getCenter(), radius: 900 },
+        locationRestriction: { center, radius: 900 },
         includedPrimaryTypes: [primaryType],
         maxResultCount: 18,
-        rankPreference: SearchNearbyRankPreference.POPULARITY
+        rankPreference: placesLib.SearchNearbyRankPreference?.POPULARITY || "POPULARITY"
       });
 
       const existing = new Set(state.venues.map(v => v.id));
@@ -873,18 +945,20 @@
           added++;
         }
       });
+
       renderAll();
-      showToast(`Scanned! Added ${added} places with Tokyo heuristics.`);
+      showToast(added ? `Scanned! Added ${added} places with Tokyo heuristics.` : "No new places found in this spot—try panning.");
     } catch (err) {
-      console.error(err);
-      showToast("Scan failed — make sure Places API (New) is enabled.");
+      console.error("Scan error:", err);
+      const rawMsg = (err?.message || String(err)).slice(0, 120);
+      showToast(`Scan error: ${rawMsg}`);
     } finally {
       btn.disabled = false; btn.textContent = "🔍 Scan Area (Live Google + Heuristics)";
     }
   }
 
   // =========================================================================
-  // 10. CAMERA DOOR-SIGN SCANNER (Gemini Vision Directly From Phone)
+  // 10. CAMERA DOOR-SIGN SCANNER (Dec 30 – Jan 2)
   // =========================================================================
   async function handleDoorSignPhoto(file) {
     if (!file) return;
@@ -893,35 +967,31 @@
       const dataUrl = reader.result;
       const preview = document.getElementById("doorPreview");
       preview.src = dataUrl; preview.style.display = "block";
-
       const out = document.getElementById("doorScanResult");
       const apiKey = localStorage.getItem("tky_gemini_key") || document.getElementById("geminiKeyInput").value.trim();
 
       if (!apiKey) {
         out.innerHTML = `<div class="proof-box"><div class="proof-label">No Gemini Key Entered</div>
-          <div class="proof-text">Paste a free Google AI Studio key above to auto-translate door signs, or check the <b>🪧 Signs</b> tab in Intel Hub!</div></div>`;
+          <div class="proof-text">Paste a free Google AI Studio key above to auto-translate door signs!</div></div>`;
         return;
       }
 
       out.innerHTML = `<div class="proof-box">⏳ Reading Japanese door sign with Gemini Vision...</div>`;
       const base64 = dataUrl.split(",")[1];
       const mimeType = file.type || "image/jpeg";
-
-      const prompt = `Read this Japanese shop door sign (張り紙) about New Year's (年末年始) hours. Return ONLY valid JSON with keys:
-      {"shop_name":"string or Unknown Shop","dec31_closed":boolean,"dec31_label":"e.g. 11:00 - 16:00 or CLOSED","jan1_closed":boolean,"jan1_label":"e.g. CLOSED or 12:00 - 20:00","summary_en":"1-2 sentence plain English summary including reopen date","original_jp":"short key Japanese quote"}`;
+      const prompt = `Read this Japanese shop door sign (張り紙) about New Year's (年末年始) hours for Dec 30, Dec 31, Jan 1, Jan 2. Return ONLY valid JSON:
+      {"shop_name":"string","dec30_closed":boolean,"dec30_label":"string","dec31_closed":boolean,"dec31_label":"string","jan1_closed":boolean,"jan1_label":"string","jan2_closed":boolean,"jan2_label":"string","summary_en":"1-2 sentence English summary","original_jp":"key Japanese quote"}`;
 
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_VISION_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
+          method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64 } }] }],
             generationConfig: { responseMimeType: "application/json" }
           })
         });
         const json = await res.json();
-        const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-        const parsed = JSON.parse(rawText);
+        const parsed = JSON.parse(json.candidates?.[0]?.content?.parts?.[0]?.text || "{}");
 
         out.innerHTML = `
           <div class="proof-box">
@@ -930,58 +1000,54 @@
             <div class="proof-text">${escapeHtml(parsed.summary_en || "")}</div>
             <div class="proof-jp">${escapeHtml(parsed.original_jp || "")}</div>
             <div class="hours-grid">
-              <div class="hours-box"><div class="hours-day">DEC 31</div><div class="hours-val">${escapeHtml(parsed.dec31_label || "Check sign")}</div></div>
-              <div class="hours-box"><div class="hours-day">JAN 1</div><div class="hours-val">${escapeHtml(parsed.jan1_label || "Check sign")}</div></div>
+              <div class="hours-box"><div class="hours-day">DEC 30</div><div class="hours-val">${escapeHtml(parsed.dec30_label || "Check")}</div></div>
+              <div class="hours-box"><div class="hours-day">DEC 31</div><div class="hours-val">${escapeHtml(parsed.dec31_label || "Check")}</div></div>
+              <div class="hours-box"><div class="hours-day">JAN 1</div><div class="hours-val">${escapeHtml(parsed.jan1_label || "Check")}</div></div>
+              <div class="hours-box"><div class="hours-day">JAN 2</div><div class="hours-val">${escapeHtml(parsed.jan2_label || "Check")}</div></div>
             </div>
             <button class="primary-btn" style="width:100%; margin-top:10px;" id="pinScannedSignBtn">📍 Pin This Shop on My Map</button>
           </div>`;
-
         document.getElementById("pinScannedSignBtn").addEventListener("click", () => pinScannedVenue(parsed));
       } catch (err) {
-        console.error(err);
-        out.innerHTML = `<div class="proof-box" style="color:#fca5a5;">Could not parse photo. Check your Gemini API key or try a clearer photo.</div>`;
+        out.innerHTML = `<div class="proof-box" style="color:#fca5a5;">Could not parse photo. Check your Gemini key or try a clearer photo.</div>`;
       }
     };
     reader.readAsDataURL(file);
   }
 
-  function pinScannedVenue(parsed) {
+  function pinScannedVenue(p) {
     const saveAt = (lat, lng) => {
-      const newVenue = {
-        id: `scan_${Date.now()}`,
-        name: parsed.shop_name || "Door-Sign Scanned Shop",
+      const mkDay = (closed, label) => closed ? { closed: true, label: label || "CLOSED" } : { open: 10, close: 21, label: label || "Open" };
+      const v = {
+        id: `scan_${Date.now()}`, name: p.shop_name || "Door-Sign Scanned Shop",
         area: "Pinned by You", category: "food", lat, lng, confidence: 99,
         warmRefuge: false, hasAtm: false, sourceType: "Your Door-Sign Photo",
-        proof: parsed.summary_en || "Scanned from physical door sign.",
-        proofJp: parsed.original_jp || "", gotchas: ["Door Sign Verified"],
+        proof: p.summary_en || "Scanned from physical door sign.", proofJp: p.original_jp || "",
+        gotchas: ["Door Sign Verified"],
         schedule: {
-          dec31: parsed.dec31_closed ? { closed: true, label: parsed.dec31_label || "CLOSED" } : { open: 10, close: 21, label: parsed.dec31_label || "Open" },
-          jan1:  parsed.jan1_closed  ? { closed: true, label: parsed.jan1_label  || "CLOSED" } : { open: 10, close: 21, label: parsed.jan1_label  || "Open" }
+          dec30: mkDay(p.dec30_closed, p.dec30_label),
+          dec31: mkDay(p.dec31_closed, p.dec31_label),
+          jan1:  mkDay(p.jan1_closed,  p.jan1_label),
+          jan2:  mkDay(p.jan2_closed,  p.jan2_label)
         }
       };
-      state.customVenues.push(newVenue);
+      state.customVenues.push(v);
       localStorage.setItem("tky_custom_venues_v2", JSON.stringify(state.customVenues));
-      state.venues.push(newVenue);
-      state.wishlist.add(newVenue.id);
-      saveWishlist();
-      closeModal("scannerModal");
-      renderAll();
+      state.venues.push(v); state.wishlist.add(v.id); saveWishlist();
+      closeModal("scannerModal"); renderAll();
       if (map) { map.panTo({ lat, lng }); map.setZoom(16); }
       showToast("Door sign pinned to your map!");
     };
-
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
-        p => saveAt(p.coords.latitude, p.coords.longitude),
+        pos => saveAt(pos.coords.latitude, pos.coords.longitude),
         () => saveAt(map ? map.getCenter().lat() : 35.6909, map ? map.getCenter().lng() : 139.7003)
       );
-    } else {
-      saveAt(map ? map.getCenter().lat() : 35.6909, map ? map.getCenter().lng() : 139.7003);
-    }
+    } else saveAt(35.6909, 139.7003);
   }
 
   // =========================================================================
-  // 11. UI RENDERING (Time Slots, List, Bottom Sheet, Intel Hub)
+  // 11. UI RENDERING
   // =========================================================================
   function escapeHtml(s) {
     return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1016,7 +1082,7 @@
           </div>
           <span class="badge ${evalResult.state}">${escapeHtml(evalResult.label)}</span>
         </div>
-        <div style="font-size:12px; color:#cbd5e1;"><b>${slot.dayLabel}:</b> ${escapeHtml(venue.schedule[slot.day].label)}</div>
+        <div style="font-size:12px; color:#cbd5e1;"><b>${slot.dayLabel}:</b> ${escapeHtml(getDaySched(venue, slot.day).label)}</div>
         <div class="gotcha-row">${(venue.gotchas || []).map(g => `<span class="gotcha-tag">${escapeHtml(g)}</span>`).join("")}</div>
       </article>`;
     }).join("");
@@ -1036,6 +1102,15 @@
     const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${venue.lat},${venue.lng}&travelmode=walking`;
     const hotelWalk = state.hotel ? ` · 🏨 ${Math.max(1, Math.round(calcDistMeters(state.hotel.lat, state.hotel.lng, venue.lat, venue.lng)/80))} min walk from hotel` : "";
 
+    const dayBox = (key, title) => {
+      const d = getDaySched(venue, key);
+      const color = d.closed ? "#fca5a5" : (key === "jan1" ? "#6ee7b7" : "#f8fafc");
+      return `<div class="hours-box ${slot.day === key ? "active-day" : ""}">
+        <div class="hours-day">${title}</div>
+        <div class="hours-val" style="color:${color}">${escapeHtml(d.label)}</div>
+      </div>`;
+    };
+
     document.getElementById("sheetContent").innerHTML = `
       <div class="sheet-top">
         <div>
@@ -1047,10 +1122,10 @@
       </div>
 
       <div class="hours-grid">
-        <div class="hours-box"><div class="hours-day">DEC 31 (Ōmisoka)</div>
-          <div class="hours-val" style="color:${venue.schedule.dec31.closed ? '#fca5a5' : '#f8fafc'}">${escapeHtml(venue.schedule.dec31.label)}</div></div>
-        <div class="hours-box"><div class="hours-day">JAN 1 (Ganjitsu)</div>
-          <div class="hours-val" style="color:${venue.schedule.jan1.closed ? '#fca5a5' : '#6ee7b7'}">${escapeHtml(venue.schedule.jan1.label)}</div></div>
+        ${dayBox("dec30", "DEC 30")}
+        ${dayBox("dec31", "DEC 31 (Ōmisoka)")}
+        ${dayBox("jan1",  "JAN 1 (Ganjitsu)")}
+        ${dayBox("jan2",  "JAN 2 (Hatsuuri)")}
       </div>
 
       <div class="proof-box">
@@ -1070,7 +1145,7 @@
       </div>
 
       ${planB ? `<button class="planb-btn" id="planBBtn">
-        <span>🔄 Too Busy / Sold Out? <b>Plan B: ${escapeHtml(planB.venue.name)}</b></span>
+        <span>🔄 Too Busy? <b>Plan B: ${escapeHtml(planB.venue.name)}</b></span>
         <span>${planB.mins}m →</span>
       </button>` : ""}
 
@@ -1081,8 +1156,7 @@
           <button class="crowd-btn ${currentReport === 'wait' ? 'selected' : ''}" data-report="wait">⏳ Long Wait</button>
           <button class="crowd-btn ${currentReport === 'closed' ? 'selected' : ''}" data-report="closed">🔒 Shutters</button>
         </div>
-      </div>
-    `;
+      </div>`;
 
     document.getElementById("closeSheetBtn").addEventListener("click", closeDetailSheet);
     document.getElementById("toggleStarBtn").addEventListener("click", () => {
@@ -1116,36 +1190,23 @@
     const body = document.getElementById("intelBody");
 
     if (tab === "buzz") {
-      if (!state.buzz.length) {
-        body.innerHTML = `<div class="card-panel">
-          <div style="font-weight:700; margin-bottom:4px;">💬 Live Reddit & Tokyo Community Buzz</div>
-          <div style="font-size:12.5px; color:var(--muted); line-height:1.5;">
-            Once your GitHub Action crawler runs (Dec 10–Jan 2), live posts from <b>r/JapanTravelTips</b> & <b>r/Tokyo</b> mentioning open Dec 31 / Jan 1 spots appear right here automatically.
-          </div></div>`;
-      } else {
-        body.innerHTML = state.buzz.map(item => `
-          <div class="card-panel">
-            <div style="font-size:11px; color:var(--blue); font-weight:700;">${escapeHtml(item.source)} · ${escapeHtml(item.date || "")}</div>
-            <div style="font-size:13.5px; font-weight:700; margin:4px 0;">${escapeHtml(item.title)}</div>
-            <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">${escapeHtml(item.snippet || "")}</div>
-            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" style="display:inline-block; margin-top:6px; font-size:11.5px; color:var(--blue);">Open Thread ↗</a>
-          </div>`).join("");
-      }
+      body.innerHTML = state.buzz.length ? state.buzz.map(item => `
+        <div class="card-panel">
+          <div style="font-size:11px; color:var(--blue); font-weight:700;">${escapeHtml(item.source)} · ${escapeHtml(item.date || "")}</div>
+          <div style="font-size:13.5px; font-weight:700; margin:4px 0;">${escapeHtml(item.title)}</div>
+          <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">${escapeHtml(item.snippet || "")}</div>
+          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" style="display:inline-block; margin-top:6px; font-size:11.5px; color:var(--blue);">Open Thread ↗</a>
+        </div>`).join("") : `<div class="card-panel"><div style="font-weight:700;">💬 Live Buzz</div><div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Run your GitHub Action crawler to load live Reddit Tokyo New Year threads.</div></div>`;
     } else if (tab === "trains") {
       const t = state.trains || {
-        summary: "JR East & Tokyo Metro announce official NYE all-night service (終夜運転) in early December. Historically, only select JR lines (like Yamanote & Chuo-Sobu) run limited overnight intervals (~15–30 min), while most Tokyo Metro & private subway lines STOP around midnight.",
+        summary: "JR East & Tokyo Metro publish official NYE all-night service (終夜運転) in early December. Historically select JR lines run limited overnight trains while Tokyo Metro subways stop around 00:30.",
         lines: [
-          { name: "JR Yamanote Line", status: "Check early Dec notice (usually limited all-night)" },
-          { name: "Tokyo Metro Subways", status: "Historically NO all-night service (ends ~00:30)" },
-          { name: "Backup Plan", status: "Pin your hotel (🏨) to stay inside the 30-min walk ring or wait in a 24h Warm Refuge until ~05:00 first train." }
+          { name: "JR Yamanote Line", status: "Usually limited overnight trains (~15–30 min)" },
+          { name: "Tokyo Metro Subways", status: "Historically NO all-night service (ends ~00:30)" }
         ]
       };
-      body.innerHTML = `
-        <div class="card-panel">
-          <div style="font-size:11px; color:var(--amber); font-weight:700;">NYE OVERNIGHT TRAINS (終夜運転)</div>
-          <div style="font-size:13px; line-height:1.5; margin-top:5px;">${escapeHtml(t.summary)}</div>
-        </div>
-        ${(t.lines || []).map(l => `<div class="card-panel"><div style="font-weight:700; font-size:13.5px;">🚆 ${escapeHtml(l.name)}</div><div style="font-size:12px; color:#cbd5e1; margin-top:3px;">${escapeHtml(l.status)}</div></div>`).join("")}`;
+      body.innerHTML = `<div class="card-panel"><div style="font-size:11px; color:var(--amber); font-weight:700;">NYE OVERNIGHT TRAINS (終夜運転)</div><div style="font-size:13px; line-height:1.5; margin-top:5px;">${escapeHtml(t.summary)}</div></div>`
+        + (t.lines || []).map(l => `<div class="card-panel"><div style="font-weight:700; font-size:13.5px;">🚆 ${escapeHtml(l.name)}</div><div style="font-size:12px; color:#cbd5e1; margin-top:3px;">${escapeHtml(l.status)}</div></div>`).join("");
     } else if (tab === "signs") {
       body.innerHTML = `
         <div class="kanji-grid">
@@ -1153,46 +1214,34 @@
           <div class="card-panel"><div class="kanji-big" style="color:var(--red)">休業 / 定休</div><div class="kanji-sub">Closed</div></div>
           <div class="card-panel"><div class="kanji-big">大晦日</div><div class="kanji-sub">Dec 31</div></div>
           <div class="card-panel"><div class="kanji-big">元日 / 元旦</div><div class="kanji-sub">Jan 1</div></div>
+          <div class="card-panel"><div class="kanji-big" style="color:var(--blue)">初売り</div><div class="kanji-sub">First Sale (Jan 2!)</div></div>
           <div class="card-panel"><div class="kanji-big" style="color:var(--amber)">時短営業</div><div class="kanji-sub">Shortened hours</div></div>
           <div class="card-panel"><div class="kanji-big" style="color:var(--amber)">売り切れ</div><div class="kanji-sub">Sold out</div></div>
-          <div class="card-panel"><div class="kanji-big">年末年始</div><div class="kanji-sub">Year-end/New Year</div></div>
           <div class="card-panel"><div class="kanji-big">正月料金</div><div class="kanji-sub">Holiday surcharge</div></div>
         </div>
-        <div class="card-panel">
-          <div style="font-size:15px; font-weight:800;">今日、営業していますか？</div>
-          <div style="font-size:11.5px; color:var(--muted);">Are you open today?</div>
-        </div>
-        <div class="card-panel">
-          <div style="font-size:15px; font-weight:800;">ラストオーダーは何時ですか？</div>
-          <div style="font-size:11.5px; color:var(--muted);">What time is last order?</div>
-        </div>`;
+        <div class="card-panel"><div style="font-size:15px; font-weight:800;">今日、営業していますか？</div><div style="font-size:11.5px; color:var(--muted);">Are you open today?</div></div>
+        <div class="card-panel"><div style="font-size:15px; font-weight:800;">ラストオーダーは何時ですか？</div><div style="font-size:11.5px; color:var(--muted);">What time is last order?</div></div>`;
     } else if (tab === "wishlist") {
       const saved = state.venues.filter(v => state.wishlist.has(v.id));
       body.innerHTML = `
         <div class="card-panel">
-          <div style="font-weight:700; font-size:13.5px;">⭐ Watch Your Favorite Spots With the Crawler</div>
-          <p style="font-size:12px; color:var(--muted); margin:5px 0 8px;">Add any restaurant or cafe URL/Instagram handle to export a ready-to-paste <code>targets.json</code> entry for your daily GitHub crawler.</p>
-          <input id="wlName" class="field-input" placeholder="Shop name (e.g., Afuri Ramen Harajuku)" />
-          <input id="wlUrl" class="field-input" placeholder="Official URL, Tabelog, or notice page" />
+          <div style="font-weight:700; font-size:13.5px;">⭐ Export Spot to Crawler targets.json</div>
+          <input id="wlName" class="field-input" placeholder="Shop name" />
+          <input id="wlUrl" class="field-input" placeholder="Official URL or Tabelog link" />
           <button class="primary-btn" style="width:100%; margin-top:8px;" id="exportTargetBtn">📋 Copy targets.json Snippet</button>
         </div>
-        <div style="font-size:12px; color:var(--muted); margin:8px 0 6px;">Starred Venues (${saved.length}):</div>
-        ${saved.length ? saved.map(v => `<div class="card-panel" style="display:flex; justify-content:space-between; align-items:center;">
+        ${saved.map(v => `<div class="card-panel" style="display:flex; justify-content:space-between; align-items:center;">
           <div><b>${escapeHtml(v.name)}</b><div style="font-size:11.5px; color:var(--muted);">${escapeHtml(v.area)}</div></div>
           <button class="secondary-btn" style="padding:6px 10px; font-size:11px;" onclick="closeModal('intelModal'); openDetailSheet('${escapeHtml(v.id)}')">View</button>
-        </div>`).join("") : `<div class="card-panel" style="color:var(--muted); font-size:12.5px;">Tap ☆ Wishlist on any venue card to save it here.</div>`}`;
-
+        </div>`).join("") || `<div class="card-panel" style="color:var(--muted); font-size:12.5px;">Tap ☆ Wishlist on any venue to save it here.</div>`}`;
       document.getElementById("exportTargetBtn").addEventListener("click", () => {
         const name = document.getElementById("wlName").value.trim() || "My Tokyo Spot";
         const url = document.getElementById("wlUrl").value.trim() || "https://example.com";
         const c = map ? map.getCenter() : { lat: () => 35.6895, lng: () => 139.7005 };
-        const snippet = JSON.stringify({
-          id: name.toLowerCase().replace(/[^a-z0-9]+/g, "_"),
-          name, area: "Tokyo", category: "food", wishlist: true,
-          lat: Number(c.lat().toFixed(4)), lng: Number(c.lng().toFixed(4)),
-          urls: [url]
-        }, null, 2);
-        navigator.clipboard?.writeText(snippet).then(() => showToast("Copied targets.json entry!"));
+        navigator.clipboard?.writeText(JSON.stringify({
+          id: name.toLowerCase().replace(/[^a-z0-9]+/g, "_"), name, area: "Tokyo", category: "food", wishlist: true,
+          lat: Number(c.lat().toFixed(4)), lng: Number(c.lng().toFixed(4)), urls: [url]
+        }, null, 2)).then(() => showToast("Copied targets.json entry!"));
       });
     }
   }
@@ -1203,11 +1252,11 @@
   function renderAll() { const items = getFilteredVenues(); renderMarkers(items); renderList(items); updateOnlineBadge(); }
   function showToast(msg) {
     const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2600);
+    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 3600);
   }
 
   // =========================================================================
-  // 12. EVENT WIRING
+  // 12. EVENTS & BOOTSTRAP
   // =========================================================================
   document.getElementById("filterChips").addEventListener("click", e => {
     const btn = e.target.closest(".chip"); if (!btn) return;
@@ -1250,67 +1299,35 @@
     }, () => showToast("Location permission denied."));
   });
 
-  // Modals
   document.getElementById("intelBtn").addEventListener("click", () => { renderIntelTab(state.intelTab); openModal("intelModal"); });
-  document.getElementById("intelTabs").addEventListener("click", e => {
-    const b = e.target.closest(".tab-btn"); if (b) renderIntelTab(b.dataset.tab);
-  });
-
-  document.getElementById("scanSignBtn").addEventListener("click", () => {
-    document.getElementById("geminiKeyInput").value = localStorage.getItem("tky_gemini_key") || "";
-    openModal("scannerModal");
-  });
-  document.getElementById("saveGeminiKeyBtn").addEventListener("click", () => {
-    localStorage.setItem("tky_gemini_key", document.getElementById("geminiKeyInput").value.trim());
-    showToast("Gemini key saved locally on your phone.");
-  });
+  document.getElementById("intelTabs").addEventListener("click", e => { const b = e.target.closest(".tab-btn"); if (b) renderIntelTab(b.dataset.tab); });
+  document.getElementById("scanSignBtn").addEventListener("click", () => { document.getElementById("geminiKeyInput").value = localStorage.getItem("tky_gemini_key") || ""; openModal("scannerModal"); });
+  document.getElementById("saveGeminiKeyBtn").addEventListener("click", () => { localStorage.setItem("tky_gemini_key", document.getElementById("geminiKeyInput").value.trim()); showToast("Gemini key saved locally."); });
   document.getElementById("triggerCameraBtn").addEventListener("click", () => document.getElementById("doorPhotoInput").click());
   document.getElementById("doorPhotoInput").addEventListener("change", e => handleDoorSignPhoto(e.target.files[0]));
 
-  document.getElementById("hotelBtn").addEventListener("click", () => {
-    document.getElementById("hotelNameInput").value = state.hotel?.name || "";
-    openModal("hotelModal");
-  });
+  document.getElementById("hotelBtn").addEventListener("click", () => { document.getElementById("hotelNameInput").value = state.hotel?.name || ""; openModal("hotelModal"); });
   function setHotel(lat, lng) {
     state.hotel = { name: document.getElementById("hotelNameInput").value.trim() || "My Tokyo Hotel", lat, lng };
     localStorage.setItem("tky_hotel_v2", JSON.stringify(state.hotel));
     renderHotelOverlay(); renderAll(); closeModal("hotelModal");
     showToast("Hotel pinned with 15m & 30m walk rings!");
   }
-  document.getElementById("hotelUseMapCenterBtn").addEventListener("click", () => {
-    setHotel(map ? map.getCenter().lat() : 35.6909, map ? map.getCenter().lng() : 139.7003);
-  });
-  document.getElementById("hotelUseGpsBtn").addEventListener("click", () => {
-    navigator.geolocation?.getCurrentPosition(p => setHotel(p.coords.latitude, p.coords.longitude), () => showToast("GPS denied."));
-  });
-  document.getElementById("clearHotelBtn").addEventListener("click", () => {
-    state.hotel = null; localStorage.removeItem("tky_hotel_v2"); renderHotelOverlay(); renderAll(); closeModal("hotelModal"); showToast("Hotel cleared.");
-  });
+  document.getElementById("hotelUseMapCenterBtn").addEventListener("click", () => setHotel(map ? map.getCenter().lat() : 35.6909, map ? map.getCenter().lng() : 139.7003));
+  document.getElementById("hotelUseGpsBtn").addEventListener("click", () => navigator.geolocation?.getCurrentPosition(p => setHotel(p.coords.latitude, p.coords.longitude), () => showToast("GPS denied.")));
+  document.getElementById("clearHotelBtn").addEventListener("click", () => { state.hotel = null; localStorage.removeItem("tky_hotel_v2"); renderHotelOverlay(); renderAll(); closeModal("hotelModal"); });
 
   document.getElementById("scanAreaBtn").addEventListener("click", scanCurrentArea);
   document.getElementById("sheetBackdrop").addEventListener("click", closeDetailSheet);
 
-  // =========================================================================
-  // 13. BOOTSTRAP
-  // =========================================================================
   renderTimeSlots();
   loadCrawledData();
 
   if (!GOOGLE_MAPS_API_KEY || GOOGLE_MAPS_API_KEY === "YOUR_GOOGLE_MAPS_API_KEY") {
-    document.getElementById("map").innerHTML = `
-      <div class="nokey-banner">
-        <div style="font-size:36px; margin-bottom:8px;">🗺️</div>
-        <h3 style="margin:0 0 8px;">Paste Your Google Maps API Key</h3>
-        <p style="font-size:13px; color:#94a3b8; max-width:340px; line-height:1.5; margin:0 0 14px;">
-          Replace <code>YOUR_GOOGLE_MAPS_API_KEY</code> in <code>index.html</code> (Maps JS API + Places API New).
-        </p>
-        <button class="primary-btn" style="flex:0; padding:10px 18px;" onclick="document.getElementById('viewToggleBtn').click()">
-          Preview Everything in List View
-        </button>
-      </div>`;
+    document.getElementById("map").innerHTML = `<div class="nokey-banner"><div style="font-size:36px; margin-bottom:8px;">🗺️</div><h3 style="margin:0 0 8px;">Paste Your Google Maps API Key</h3><button class="primary-btn" style="flex:0; padding:10px 18px;" onclick="document.getElementById('viewToggleBtn').click()">Preview in List View</button></div>`;
   } else {
     const s = document.createElement("script");
-    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}&libraries=places&callback=initMap`;
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}&loading=async&libraries=places&callback=initMap`;
     s.async = true; s.defer = true;
     document.head.appendChild(s);
   }
