@@ -1,0 +1,10 @@
+tokyo-open-ny/
+├── index.html                  # Mobile PWA (Map, Scanner, Plan B, Hotel Radius, Buzz, Trains, Wishlist)
+├── sw.js                       # Offline Service Worker (works in midnight cell dead zones)
+├── targets.json                # Your Wishlist, Malls, Chains & Train pages for the crawler
+├── crawler/
+│   ├── crawl.py                # Automated daily crawler + Gemini Vision/PDF/HTML parser + alerts
+│   └── requirements.txt        # Python dependencies (just 3 tiny packages)
+└── .github/
+    └── workflows/
+        └── crawl.yml           # Free daily GitHub Action (runs automatically at 09:00 JST)

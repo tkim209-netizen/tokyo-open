@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Tokyo Open · Dec 31 & Jan 1</title>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --blue: #38bdf8;
+      --purple: #a78bfa;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100dvh; width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--text); overflow: hidden;
+    }
+
+    #app { position: relative; height: 100dvh; width: 100%; display: flex; flex-direction: column; }
+
+    /* Top Bar */
+    .top-bar {
+      position: relative; z-index: 20;
+      background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(12px);
+      padding: calc(8px + var(--safe-top)) 10px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; flex-direction: column; gap: 7px;
+    }
+
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .brand { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; }
+    .status-dot {
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
+      background: var(--green-bg); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35);
+    }
+    .status-dot.offline { background: var(--amber-bg); color: #fcd34d; border-color: rgba(245,158,11,0.4); }
+
+    .top-actions { display: flex; gap: 5px; flex-wrap: nowrap; }
+    .icon-btn {
+      background: var(--surface); color: var(--text); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 9px; padding: 6px 8px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .icon-btn.active { background: var(--blue); color: #0f172a; border-color: var(--blue); }
+
+    .scroll-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
+    .scroll-row::-webkit-scrollbar { display: none; }
+
+    /* Time Slot Pills */
+    .slot-pill {
+      flex: 0 0 auto; background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted); border-radius: 11px; padding: 5px 10px; cursor: pointer; text-align: left;
+    }
+    .slot-pill .slot-day { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .slot-pill .slot-name { font-size: 12px; font-weight: 700; color: var(--text); }
+    .slot-pill.active { background: linear-gradient(135deg, #0ea5e9, #2563eb); border-color: #60a5fa; color: #fff; }
+    .slot-pill.active .slot-name { color: #fff; }
+
+    /* Filter Chips */
+    .chip {
+      flex: 0 0 auto; background: rgba(30, 41, 59, 0.92); color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 999px;
+      padding: 5px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+    .chip.warn-active { background: var(--red-bg); color: #fca5a5; border-color: var(--red); }
+    .chip.gold-active { background: var(--amber-bg); color: #fcd34d; border-color: var(--amber); }
+
+    /* Main Stage */
+    .stage { position: relative; flex: 1; overflow: hidden; }
+    #map { width: 100%; height: 100%; }
+
+    .map-fab-top {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      z-index: 10; display: flex; gap: 6px; width: calc(100% - 20px); max-width: 440px;
+      justify-content: center; pointer-events: none;
+    }
+    .map-fab-top button { pointer-events: auto; }
+    .scan-btn {
+      background: rgba(15, 23, 42, 0.93); color: #fff; border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45); cursor: pointer;
+    }
+    .scan-btn:disabled { opacity: 0.6; }
+
+    .map-fab-right {
+      position: absolute; right: 10px; bottom: calc(20px + var(--safe-bottom));
+      z-index: 10; display: flex; flex-direction: column; gap: 8px;
+    }
+    .round-btn {
+      width: 44px; height: 44px; border-radius: 50%; background: rgba(15, 23, 42, 0.92);
+      color: #fff; border: 1px solid rgba(255,255,255,0.16); font-size: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hub-strip {
+      position: absolute; left: 10px; bottom: calc(22px + var(--safe-bottom));
+      right: 64px; z-index: 10; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    }
+    .hub-strip::-webkit-scrollbar { display: none; }
+    .hub-btn {
+      flex: 0 0 auto; background: rgba(15, 23, 42, 0.88); color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
+      padding: 7px 10px; font-size: 11px; font-weight: 600; cursor: pointer; backdrop-filter: blur(8px);
+    }
+
+    /* List View */
+    #listView {
+      position: absolute; inset: 0; background: var(--bg); z-index: 15;
+      overflow-y: auto; padding: 10px 12px calc(85px + var(--safe-bottom));
+      display: none; flex-direction: column; gap: 9px;
+    }
+    #listView.visible { display: flex; }
+
+    .venue-card {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 12px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .venue-title { font-size: 14.5px; font-weight: 700; margin: 0; }
+    .venue-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 7px; white-space: nowrap;
+    }
+    .badge.open { background: var(--green-bg); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+    .badge.likely { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .badge.closed { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+
+    .gotcha-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .gotcha-tag {
+      font-size: 10.5px; padding: 3px 7px; border-radius: 6px;
+      background: rgba(255,255,255,0.07); color: #e2e8f0;
+    }
+
+    /* Bottom Sheet */
+    .sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.48); z-index: 30;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+      background: #131c31; border-top-left-radius: 22px; border-top-right-radius: 22px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      max-height: 85dvh; overflow-y: auto;
+      padding: 10px 16px calc(20px + var(--safe-bottom));
+      transform: translateY(105%); transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 -10px 35px rgba(0,0,0,0.55);
+    }
+    .bottom-sheet.open { transform: translateY(0); }
+
+    .sheet-handle { width: 40px; height: 4px; background: rgba(255,255,255,0.22); border-radius: 99px; margin: 0 auto 10px; }
+    .sheet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .close-x {
+      background: var(--surface); border: none; color: #cbd5e1;
+      width: 32px; height: 32px; border-radius: 50%; font-size: 15px; cursor: pointer; flex-shrink: 0;
+    }
+
+    .proof-box {
+      margin-top: 11px; background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 10px;
+    }
+    .proof-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--blue); font-weight: 700; }
+    .proof-text { font-size: 13px; line-height: 1.45; margin-top: 4px; color: #e2e8f0; }
+    .proof-jp { font-size: 11.5px; color: var(--muted); margin-top: 4px; font-style: italic; }
+
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .hours-box { background: var(--surface); border-radius: 10px; padding: 9px 10px; border: 1px solid rgba(255,255,255,0.06); }
+    .hours-day { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .hours-val { font-size: 12.5px; font-weight: 700; margin-top: 3px; }
+
+    .action-row { display: flex; gap: 8px; margin-top: 12px; }
+    .primary-btn {
+      flex: 1; background: #2563eb; color: #fff; text-decoration: none;
+      text-align: center; padding: 11px; border-radius: 12px; font-weight: 700; font-size: 13.5px;
+      border: none; cursor: pointer;
+    }
+    .secondary-btn {
+      background: var(--surface); color: var(--text); border: 1px solid rgba(255,255,255,0.14);
+      padding: 11px 13px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .planb-btn {
+      width: 100%; margin-top: 8px; background: rgba(16, 185, 129, 0.14); color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 11px;
+      padding: 10px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: left;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .crowd-section { margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .crowd-title { font-size: 11.5px; color: var(--muted); margin-bottom: 7px; font-weight: 600; }
+    .crowd-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .crowd-btn {
+      background: var(--surface); color: var(--text); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 9px 5px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .crowd-btn.selected { border-color: var(--blue); background: rgba(56, 189, 248, 0.18); }
+
+    /* Fullscreen Modals (Hub Drawer, Door-Sign Scanner, Hotel Setup) */
+    .modal {
+      position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.98);
+      display: none; flex-direction: column;
+      padding: calc(14px + var(--safe-top)) 15px calc(20px + var(--safe-bottom));
+      overflow-y: auto;
+    }
+    .modal.open { display: flex; }
+
+    .tab-bar { display: flex; gap: 6px; margin: 12px 0; }
+    .tab-btn {
+      flex: 1; background: var(--surface); color: var(--muted); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 9px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--blue); color: #0f172a; border-color: var(--blue); }
+
+    .card-panel {
+      background: var(--surface); border-radius: 13px; padding: 12px; margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .kanji-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kanji-big { font-size: 17px; font-weight: 800; }
+    .kanji-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .field-input {
+      width: 100%; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-top: 6px;
+    }
+
+    .nokey-banner {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 24px; background: radial-gradient(circle at top, #1e293b, #0f172a); z-index: 5;
+    }
+    .nokey-banner code { background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 6px; color: #38bdf8; }
+
+    #toast {
+      position: fixed; bottom: calc(78px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.96); color: #fff; padding: 9px 15px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; border: 1px solid rgba(255,255,255,0.18);
+      z-index: 65; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+      max-width: 92vw; text-align: center;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+<div id="app">
+  <!-- TOP HEADER -->
+  <header class="top-bar">
+    <div class="brand-row">
+      <div class="brand">
+        <span>🗼 Tokyo Open</span>
+        <span class="status-dot" id="netBadge">Live</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="scanSignBtn">📷 Sign</button>
+        <button class="icon-btn" id="hotelBtn">🏨 Hotel</button>
+        <button class="icon-btn" id="intelBtn">🚆 Intel</button>
+        <button class="icon-btn" id="viewToggleBtn">☰ List</button>
+      </div>
+    </div>
+
+    <!-- Time Slot Scrubber -->
+    <div class="scroll-row" id="timeSlots"></div>
+
+    <!-- Filters -->
+    <div class="scroll-row" id="filterChips">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="food">🍜 Food</button>
+      <button class="chip" data-cat="cafe">☕ Cafe</button>
+      <button class="chip" data-cat="shop">🛍️ Shops</button>
+      <button class="chip" data-cat="24h">🏪 24h</button>
+      <button class="chip" id="warmFilterChip">🔥 Warm Refuge</button>
+      <button class="chip" id="atmFilterChip">💴 Cash/ATM</button>
+      <button class="chip" id="wishFilterChip">⭐ Wishlist</button>
+      <button class="chip" id="toggleClosedChip">🚫 Closed</button>
+    </div>
+  </header>
+
+  <!-- MAP / LIST STAGE -->
+  <main class="stage">
+    <div id="map"></div>
+
+    <div class="map-fab-top">
+      <button class="scan-btn" id="scanAreaBtn">🔍 Scan Area (Live Google + Heuristics)</button>
+    </div>
+
+    <div class="hub-strip" id="hubStrip">
+      <button class="hub-btn" data-lat="35.6909" data-lng="139.7003">Shinjuku</button>
+      <button class="hub-btn" data-lat="35.6595" data-lng="139.7004">Shibuya</button>
+      <button class="hub-btn" data-lat="35.7148" data-lng="139.7967">Asakusa</button>
+      <button class="hub-btn" data-lat="35.6720" data-lng="139.7650">Ginza</button>
+      <button class="hub-btn" data-lat="35.6812" data-lng="139.7671">Tokyo Sta.</button>
+      <button class="hub-btn" data-lat="35.6604" data-lng="139.7292">Roppongi</button>
+      <button class="hub-btn" data-lat="35.6254" data-lng="139.7755">Odaiba</button>
+    </div>
+
+    <div class="map-fab-right">
+      <button class="round-btn" id="locateBtn" title="My Location">📍</button>
+    </div>
+
+    <section id="listView"></section>
+  </main>
+</div>
+
+<!-- DETAIL BOTTOM SHEET -->
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<aside class="bottom-sheet" id="detailSheet">
+  <div class="sheet-handle"></div>
+  <div id="sheetContent"></div>
+</aside>
+
+<!-- INTEL MODAL (Live Buzz + NYE Trains + Door Signs + Wishlist Export) -->
+<div class="modal" id="intelModal">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2 style="margin:0; font-size:17px;">🗼 Tokyo NYE Intel Hub</h2>
+    <button class="close-x" onclick="closeModal('intelModal')">✕</button>
+  </div>
+  <div class="tab-bar" id="intelTabs">
+    <button class="tab-btn active" data-tab="buzz">💬 Live Buzz</button>
+    <button class="tab-btn" data-tab="trains">🚆 NYE Trains</button>
+    <button class="tab-btn" data-tab="signs">🪧 Signs</button>
+    <button class="tab-btn" data-tab="wishlist">⭐ Wishlist</button>
+  </div>
+  <div id="intelBody"></div>
+</div>
+
+<!-- DOOR-SIGN CAMERA SCANNER MODAL -->
+<div class="modal" id="scannerModal">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2 style="margin:0; font-size:17px;">📷 Door-Sign (張り紙) Scanner</h2>
+    <button class="close-x" onclick="closeModal('scannerModal')">✕</button>
+  </div>
+  <p style="font-size:12.5px; color:var(--muted); margin:6px 0 10px;">
+    Snap a photo of any Japanese holiday paper sign on a shop door. AI reads the kanji, translates the Dec 31–Jan 1 hours, and lets you pin it straight onto your map.
+  </p>
+
+  <div class="card-panel">
+    <div style="font-size:12px; font-weight:700; color:var(--blue);">Optional Free Gemini API Key (Stored Only On Your Phone)</div>
+    <input type="password" id="geminiKeyInput" class="field-input" placeholder="Paste Google AI Studio key (AIza...) — free tier" />
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+      <span style="font-size:11px; color:var(--muted);">Get a free key at aistudio.google.com</span>
+      <button class="secondary-btn" style="padding:6px 12px; font-size:11.5px;" id="saveGeminiKeyBtn">Save Key</button>
+    </div>
+  </div>
+
+  <div class="card-panel" style="text-align:center;">
+    <input type="file" id="doorPhotoInput" accept="image/*" capture="environment" style="display:none;" />
+    <button class="primary-btn" style="width:100%;" id="triggerCameraBtn">📸 Take Photo / Upload Door Sign</button>
+    <img id="doorPreview" style="display:none; max-width:100%; max-height:200px; border-radius:10px; margin-top:10px;" />
+    <div id="doorScanResult" style="margin-top:10px; text-align:left;"></div>
+  </div>
+</div>
+
+<!-- HOTEL & WALK RADIUS MODAL -->
+<div class="modal" id="hotelModal">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2 style="margin:0; font-size:17px;">🏨 My Hotel & Walk Radius</h2>
+    <button class="close-x" onclick="closeModal('hotelModal')">✕</button>
+  </div>
+  <p style="font-size:12.5px; color:var(--muted); margin:6px 0 12px;">
+    Pin your hotel to draw <b>15-min (1.2 km)</b> and <b>30-min (2.4 km)</b> walking rings on the map so you never get stranded after midnight trains stop.
+  </p>
+  <div class="card-panel">
+    <input type="text" id="hotelNameInput" class="field-input" placeholder="Hotel name (e.g., Gracery Shinjuku)" />
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+      <button class="primary-btn" id="hotelUseMapCenterBtn">📌 Use Map Center</button>
+      <button class="secondary-btn" id="hotelUseGpsBtn">📍 Use My GPS</button>
+    </div>
+    <button class="secondary-btn" style="width:100%; margin-top:8px; color:#fca5a5;" id="clearHotelBtn">Clear Hotel Pin</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  // =========================================================================
+  // 1. CONFIGURATION — PASTE YOUR GOOGLE MAPS API KEY HERE
+  // =========================================================================
+  const GOOGLE_MAPS_API_KEY = "YOUR_GOOGLE_MAPS_API_KEY";
+  const GEMINI_VISION_MODEL = "gemini-3.5-flash-lite";
+
+  // =========================================================================
+  // 2. TIME SLOTS
+  // =========================================================================
+  const TIME_SLOTS = [
+    { id: "dec31_lunch",  day: "dec31", hour: 12.5, dayLabel: "Dec 31", name: "Lunch (12:30)" },
+    { id: "dec31_eve",    day: "dec31", hour: 19.0, dayLabel: "Dec 31", name: "Evening (19:00)" },
+    { id: "jan1_late",    day: "jan1",  hour: 2.0,  dayLabel: "Jan 1",  name: "After Countdown (2 AM)" },
+    { id: "jan1_lunch",   day: "jan1",  hour: 12.5, dayLabel: "Jan 1",  name: "Lunch (12:30)" },
+    { id: "jan1_dinner",  day: "jan1",  hour: 19.0, dayLabel: "Jan 1",  name: "Dinner (19:00)" }
+  ];
+
+  // =========================================================================
+  // 3. BUILT-IN TOKYO FALLBACK DATA (Automatically merged with crawled data/venues.json)
+  // =========================================================================
+  const SEED_VENUES = [
+    {
+      id: "donki_shibuya", name: "MEGA Don Quijote Shibuya", area: "Shibuya", category: "shop",
+      lat: 35.6599, lng: 139.6978, confidence: 95, warmRefuge: false, hasAtm: true,
+      sourceType: "Annual Operating Pattern",
+      proof: "Flagship 24-hour store. Historically open 24/7 straight through Dec 31 and Jan 1.",
+      proofJp: "年末年始も24時間営業", gotchas: ["24 Hours", "Tax-Free Busy"],
+      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+    },
+    {
+      id: "ichiran_shinjuku", name: "Ichiran Ramen (Shinjuku Central East)", area: "Shinjuku", category: "food",
+      lat: 35.6908, lng: 139.7026, confidence: 90, warmRefuge: true, hasAtm: false,
+      sourceType: "Chain Holiday Pattern",
+      proof: "Central hub Ichiran branches typically stay open Dec 31 & Jan 1. Expect 45–90 min lines.",
+      proofJp: "年末年始営業（混雑注意）", gotchas: ["Long Wait Likely", "Solo Booths"],
+      schedule: { dec31: { open: 10, close: 28, label: "10:00 – 04:00" }, jan1: { open: 10, close: 28, label: "10:00 – 04:00" } }
+    },
+    {
+      id: "sushizanmai_tsukiji", name: "Sushizanmai Main Branch (Tsukiji)", area: "Tsukiji / Ginza", category: "food",
+      lat: 35.6656, lng: 139.7706, confidence: 92, warmRefuge: true, hasAtm: false,
+      sourceType: "Famous Tokyo Exception",
+      proof: "While Toyosu Fish Market closes Dec 31–Jan 4, Sushizanmai Main famously stays open 24h.",
+      proofJp: "年中無休・24時間営業", gotchas: ["24 Hours", "Rare Jan 1 Sushi"],
+      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+    },
+    {
+      id: "thermaeyu_shinjuku", name: "Thermae-Yu Natural Onsen & Spa", area: "Kabukicho, Shinjuku", category: "24h",
+      lat: 35.6942, lng: 139.7056, confidence: 93, warmRefuge: true, hasAtm: false,
+      sourceType: "24h Warm Refuge / Super Sento",
+      proof: "Open 24h through NYE & Jan 1—warm baths, reclining lounges, and phone charging at 3 AM.",
+      proofJp: "年末年始24時間営業（特定日割増あり）", gotchas: ["Warm Refuge", "Holiday Surcharge", "No Tattoos"],
+      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+    },
+    {
+      id: "kaikatsu_shinjuku", name: "Kaikatsu Club 24h Manga/Net Cafe", area: "Shinjuku West", category: "24h",
+      lat: 35.6919, lng: 139.6968, confidence: 94, warmRefuge: true, hasAtm: false,
+      sourceType: "24h Warm Refuge",
+      proof: "Private heated booths, free soft drinks/ice cream, Wi-Fi, and power outlets all night on NYE.",
+      proofJp: "24時間年中無休（年末年始パック料金あり）", gotchas: ["Warm Refuge", "Passport Needed for Registration"],
+      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+    },
+    {
+      id: "karaokekan_shibuya", name: "Karaoke-kan Shibuya Main (24h/Late)", area: "Shibuya", category: "24h",
+      lat: 35.6602, lng: 139.6992, confidence: 91, warmRefuge: true, hasAtm: false,
+      sourceType: "24h Warm Refuge",
+      proof: "Heated private rooms open till 5 AM after Shibuya countdown—classic Tokyo way to wait for first train.",
+      proofJp: "年末年始特別料金・朝5時まで営業", gotchas: ["Warm Refuge", "Special NYE Rates"],
+      schedule: { dec31: { open: 11, close: 29, label: "11:00 – 05:00" }, jan1: { open: 11, close: 29, label: "11:00 – 05:00" } }
+    },
+    {
+      id: "seven_shibuya_street", name: "7-Eleven Shibuya Center-Gai (7-Bank ATM)", area: "Shibuya", category: "24h",
+      lat: 35.6606, lng: 139.6990, confidence: 96, warmRefuge: false, hasAtm: true,
+      sourceType: "Street-Level Konbini + Foreign Card ATM",
+      proof: "24/7 street-level Konbini with English 7-Bank ATM for cash-only Hatsumode shrine stalls.",
+      proofJp: "24時間営業・セブン銀行ATM設置", gotchas: ["Foreign Card ATM", "24 Hours", "Hot Food"],
+      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+    },
+    {
+      id: "seven_asakusa_atm", name: "7-Eleven Asakusa Kaminarimon (7-Bank ATM)", area: "Asakusa", category: "24h",
+      lat: 35.7109, lng: 139.7966, confidence: 96, warmRefuge: false, hasAtm: true,
+      sourceType: "Street-Level Konbini + Foreign Card ATM",
+      proof: "Right by Senso-ji entrance—grab cash here before walking into cash-only Nakamise street food stalls.",
+      proofJp: "雷門近く・24時間営業・ATMあり", gotchas: ["Foreign Card ATM", "Near Senso-ji"],
+      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+    },
+    {
+      id: "sensoji_asakusa", name: "Senso-ji Temple & Nakamise Food Stalls", area: "Asakusa", category: "food",
+      lat: 35.7148, lng: 139.7967, confidence: 98, warmRefuge: false, hasAtm: false,
+      sourceType: "Hatsumode Shrine Corridor",
+      proof: "Major New Year visit spot—grounds & yatai food stalls operate past midnight into Jan 1.",
+      proofJp: "初詣参拝・屋台営業", gotchas: ["Cash Only Stalls", "Extreme Crowds", "Cell Signal Drops"],
+      schedule: { dec31: { open: 6, close: 29, label: "Open overnight" }, jan1: { open: 0, close: 22, label: "Open all day" } }
+    },
+    {
+      id: "skytree_solamachi", name: "Tokyo Solamachi (Skytree Town)", area: "Sumida / Asakusa", category: "shop",
+      lat: 35.7101, lng: 139.8107, confidence: 92, warmRefuge: false, hasAtm: true,
+      sourceType: "Tourist Complex Schedule",
+      proof: "Major tourist mall stays open Jan 1 with food court & lucky bags. Shortened hours on Dec 31.",
+      proofJp: "12/31短縮営業、1/1元日営業", gotchas: ["Early Close Dec 31", "Lucky Bags Jan 1"],
+      schedule: { dec31: { open: 10, close: 20, label: "10:00 – 20:00" }, jan1: { open: 10, close: 21, label: "10:00 – 21:00" } }
+    },
+    {
+      id: "keio_plaza_jurin", name: "All-Day Dining Jurin (Keio Plaza Hotel)", area: "West Shinjuku", category: "food",
+      lat: 35.6897, lng: 139.6941, confidence: 94, warmRefuge: false, hasAtm: false,
+      sourceType: "Hotel Dining Heuristic",
+      proof: "Major hotel restaurant—open Dec 31 & Jan 1. Special holiday buffet/menu pricing applies.",
+      proofJp: "ホテル内レストラン・年末年始営業", gotchas: ["Holiday Pricing", "Service Charge +15%"],
+      schedule: { dec31: { open: 6.5, close: 22, label: "06:30 – 22:00" }, jan1: { open: 6.5, close: 22, label: "06:30 – 22:00" } }
+    },
+    {
+      id: "imperial_parkside", name: "Parkside Diner (Imperial Hotel Tokyo)", area: "Hibiya / Ginza", category: "cafe",
+      lat: 35.6725, lng: 139.7586, confidence: 95, warmRefuge: false, hasAtm: false,
+      sourceType: "Hotel Dining Heuristic",
+      proof: "Reliable classic diner in Ginza/Hibiya when department stores close on Jan 1.",
+      proofJp: "帝国ホテル内・元日営業", gotchas: ["Upscale Pricing", "Holiday Service Fee"],
+      schedule: { dec31: { open: 7, close: 22, label: "07:00 – 22:00" }, jan1: { open: 7, close: 22, label: "07:00 – 22:00" } }
+    },
+    {
+      id: "matsuya_kabukicho", name: "Matsuya Gyudon (Kabukicho Street-Level)", area: "Shinjuku", category: "food",
+      lat: 35.6936, lng: 139.7013, confidence: 88, warmRefuge: true, hasAtm: false,
+      sourceType: "Street-Level 24h Chain",
+      proof: "Standalone street-level gyudon shop—fast, hot meal at 2 AM after countdown.",
+      proofJp: "24時間営業（路面店）", gotchas: ["24 Hours", "Budget Friendly"],
+      schedule: { dec31: { open: 0, close: 24, label: "Open 24h" }, jan1: { open: 0, close: 24, label: "Open 24h" } }
+    },
+    {
+      id: "divercity_odaiba", name: "DiverCity Tokyo Plaza (Odaiba)", area: "Odaiba", category: "shop",
+      lat: 35.6251, lng: 139.7755, confidence: 91, warmRefuge: false, hasAtm: true,
+      sourceType: "Tourist Complex Schedule",
+      proof: "Odaiba waterfront malls stay open on Jan 1 while central department stores close.",
+      proofJp: "12/31短縮営業・元日営業", gotchas: ["Early Close Dec 31", "Large Food Court"],
+      schedule: { dec31: { open: 10, close: 19, label: "10:00 – 19:00" }, jan1: { open: 10, close: 21, label: "10:00 – 21:00" } }
+    },
+    {
+      id: "kanda_matsuya_soba", name: "Kanda Matsuya (Historic Soba)", area: "Kanda / Chiyoda", category: "food",
+      lat: 35.6966, lng: 139.7686, confidence: 95, warmRefuge: false, hasAtm: false,
+      sourceType: "The Soba Paradox",
+      proof: "Open & slammed Dec 31 for Toshikoshi Soba (closes when sold out), CLOSED Jan 1–3.",
+      proofJp: "12/31売切次第終了、1/1〜1/3休業", gotchas: ["Sells Out Dec 31", "CLOSED Jan 1"],
+      schedule: { dec31: { open: 11, close: 18, label: "11:00 – ~18:00 (Sells out!)" }, jan1: { closed: true, label: "CLOSED (Jan 1–3)" } }
+    },
+    {
+      id: "isetan_shinjuku", name: "Isetan Shinjuku Department Store", area: "Shinjuku", category: "shop",
+      lat: 35.6916, lng: 139.7046, confidence: 97, warmRefuge: false, hasAtm: false,
+      sourceType: "Parent-Building Closure Rule",
+      proof: "Closes early Dec 31 (~17:00) and CLOSED all day Jan 1—including every cafe inside.",
+      proofJp: "12/31は17時閉店、1/1全館休業", gotchas: ["Parent Building Closed Jan 1"],
+      schedule: { dec31: { open: 10, close: 17, label: "10:00 – 17:00" }, jan1: { closed: true, label: "CLOSED ALL DAY" } }
+    },
+    {
+      id: "marugame_shinjuku", name: "Marugame Seimen Udon (Chain Trap)", area: "Shinjuku", category: "food",
+      lat: 35.6929, lng: 139.6989, confidence: 90, warmRefuge: false, hasAtm: false,
+      sourceType: "Work-Style Reform Closure",
+      proof: "Modern chain closure: Marugame Seimen & Royal Host typically close Jan 1 for staff welfare.",
+      proofJp: "元日休業対象チェーン", gotchas: ["Chain Closed Jan 1"],
+      schedule: { dec31: { open: 11, close: 16, label: "11:00 – ~16:00" }, jan1: { closed: true, label: "CLOSED (Jan 1–2)" } }
+    }
+  ];
+
+  // =========================================================================
+  // 4. STATE & LOCALSTORAGE
+  // =========================================================================
+  const state = {
+    slotId: "jan1_lunch",
+    category: "all",
+    onlyWarm: false,
+    onlyAtm: false,
+    onlyWishlist: false,
+    showClosed: false,
+    listMode: false,
+    venues: [...SEED_VENUES],
+    buzz: [],
+    trains: null,
+    lastCrawled: null,
+    selectedVenueId: null,
+    intelTab: "buzz",
+    userReports: JSON.parse(localStorage.getItem("tky_reports_v2") || "{}"),
+    wishlist: new Set(JSON.parse(localStorage.getItem("tky_wishlist_v2") || "[]")),
+    customVenues: JSON.parse(localStorage.getItem("tky_custom_venues_v2") || "[]"),
+    hotel: JSON.parse(localStorage.getItem("tky_hotel_v2") || "null")
+  };
+
+  let map = null;
+  let markers = [];
+  let userLocationMarker = null;
+  let hotelOverlays = [];
+
+  // =========================================================================
+  // 5. LOAD CRAWLED JSON FILES + REGISTER OFFLINE SERVICE WORKER
+  // =========================================================================
+  async function loadCrawledData() {
+    const [vRes, bRes, tRes] = await Promise.allSettled([
+      fetch("./data/venues.json"),
+      fetch("./data/buzz.json"),
+      fetch("./data/trains.json")
+    ]);
+
+    const mergedMap = new Map(SEED_VENUES.map(v => [v.id, v]));
+
+    if (vRes.status === "fulfilled" && vRes.value.ok) {
+      try {
+        const data = await vRes.value.json();
+        (data.venues || []).forEach(v => mergedMap.set(v.id, v));
+        state.lastCrawled = data.updated_at || null;
+      } catch (e) { console.warn("venues.json parse skipped", e); }
+    }
+
+    // Merge user's locally scanned door-sign / custom venues
+    state.customVenues.forEach(v => mergedMap.set(v.id, v));
+    state.venues = Array.from(mergedMap.values());
+
+    if (bRes.status === "fulfilled" && bRes.value.ok) {
+      try { state.buzz = (await bRes.value.json()).items || []; } catch {}
+    }
+    if (tRes.status === "fulfilled" && tRes.value.ok) {
+      try { state.trains = await tRes.value.json(); } catch {}
+    }
+
+    renderAll();
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  function updateOnlineBadge() {
+    const el = document.getElementById("netBadge");
+    if (!navigator.onLine) {
+      el.textContent = "Offline Cached";
+      el.classList.add("offline");
+    } else {
+      el.textContent = state.lastCrawled ? "Crawled" : "Live";
+      el.classList.remove("offline");
+    }
+  }
+  window.addEventListener("online", updateOnlineBadge);
+  window.addEventListener("offline", updateOnlineBadge);
+
+  // =========================================================================
+  // 6. TOKYO HEURISTICS SCORER (For Live Google Places API New Results)
+  // =========================================================================
+  function scoreLiveGooglePlace(place, slot) {
+    const name = (place.name || "").toLowerCase();
+    const types = place.types || [];
+    const vicinity = (place.vicinity || "").toLowerCase();
+    const text = `${name} ${vicinity}`;
+
+    let confidence = 45, statusOverride = null, warmRefuge = false, hasAtm = false;
+    let reason = "No verified holiday notice yet. Verify Instagram or door sign before walking far.";
+    const gotchas = ["Live Google Scan"];
+
+    const closedChains = ["royal host", "ロイヤルホスト", "marugame", "丸亀製麺", "fuji soba", "富士そば", "isetan", "伊勢丹", "mitsukoshi", "三越", "takashimaya", "高島屋", "seibu", "西武", "daimaru", "大丸"];
+    if (closedChains.some(k => text.includes(k))) {
+      if (slot.day === "jan1") {
+        confidence = 15; statusOverride = "closed";
+        reason = "Heuristic warning: This chain or department store typically closes on Jan 1 (元日休業).";
+        gotchas.push("High Jan 1 Closure Risk");
+      } else {
+        confidence = 75;
+        reason = "Usually open Dec 31 daytime, but closes early around 15:00–18:00.";
+        gotchas.push("Early Close Dec 31");
+      }
+    } else if (text.includes("soba") || text.includes("そば") || text.includes("蕎麦")) {
+      if (slot.day === "dec31" && slot.hour < 18) {
+        confidence = 84; reason = "Soba Paradox: Open Dec 31 for Toshikoshi Soba, sells out early!";
+        gotchas.push("Dec 31 Soba Rush");
+      } else {
+        confidence = 20; statusOverride = "closed";
+        reason = "Soba Paradox: Most independent soba shops close early Dec 31 evening and stay closed Jan 1–3.";
+      }
+    } else if (types.includes("lodging") || text.includes("hotel") || text.includes("ホテル")) {
+      confidence = 86; reason = "Hotel Heuristic: Hotel restaurants & lounges stay open Dec 31 & Jan 1.";
+      gotchas.push("Holiday Fee Likely");
+    } else if (types.includes("convenience_store") || ["7-eleven", "familymart", "lawson", "don quijote", "セブン", "ファミマ", "ローソン"].some(k => text.includes(k))) {
+      confidence = 90; hasAtm = true;
+      reason = "24/7 Street-Level Anchor: Open unless trapped inside a closed office tower.";
+      gotchas.push("24h Anchor", "Likely ATM");
+    } else if (["yoshinoya", "吉野家", "matsuya", "松屋", "sukiya", "すき家", "mcdonald", "ichiran", "一蘭", "karaoke", "カラオケ", "big echo", "kaikatsu", "快活", "sento", "onsen", "温泉", "湯"].some(k => text.includes(k))) {
+      confidence = 83; warmRefuge = true;
+      reason = "Resilient 24h / Warm Refuge Heuristic: Historically open Dec 31 & Jan 1 in central Tokyo.";
+      gotchas.push("Warm Refuge");
+    } else if (["indian", "curry", "nepali", "kebab", "korean", "韓国", "chinese", "中華", "thai", "burger", "pizza"].some(k => text.includes(k))) {
+      confidence = 72; reason = "Foreign-Owned Dining Heuristic: Non-Japanese restaurants stay open on Jan 1 far more often.";
+    } else if (text.includes("sushi") || text.includes("寿司") || text.includes("すし")) {
+      confidence = 30; reason = "Toyosu Market closes Dec 31–Jan 4, so most independent sushi spots close too.";
+      gotchas.push("Toyosu Closure Risk");
+    }
+
+    if (/(b1|b2|\d+f|tower|building|ビル|station|lumine|atre|ルミネ|アトレ|parco)/i.test(text)) {
+      confidence = Math.max(20, confidence - 18);
+      gotchas.push("⚠️ Inside Larger Building");
+      reason += " Inside a larger building—inherits parent building closure.";
+    }
+
+    let category = "food";
+    if (types.includes("cafe")) category = "cafe";
+    else if (types.includes("convenience_store")) category = "24h";
+    else if (types.includes("shopping_mall") || types.includes("department_store") || types.includes("store")) category = "shop";
+
+    return {
+      id: `gplace_${place.place_id}`, name: place.name, area: place.vicinity || "Tokyo (Live Scan)",
+      category, lat: place.geometry.location.lat(), lng: place.geometry.location.lng(),
+      confidence, warmRefuge, hasAtm, sourceType: "Tokyo Heuristic (Live Google Place)",
+      proof: reason, proofJp: "Live Places API scan", gotchas, isLiveScan: true,
+      schedule: {
+        dec31: { open: 10, close: 21, label: "Heuristic estimate · Check door/IG" },
+        jan1: statusOverride === "closed"
+          ? { closed: true, label: "Likely CLOSED Jan 1 (Heuristic)" }
+          : { open: 11, close: 21, label: "Heuristic estimate · Check door/IG" }
+      }
+    };
+  }
+
+  // =========================================================================
+  // 7. DISTANCE, EVALUATION & PLAN B ENGINE
+  // =========================================================================
+  function calcDistMeters(lat1, lon1, lat2, lon2) {
+    const R = 6371000, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function getActiveSlot() { return TIME_SLOTS.find(s => s.id === state.slotId) || TIME_SLOTS[0]; }
+
+  function evaluateVenue(venue, slot) {
+    const report = state.userReports[`${venue.id}__${slot.day}`];
+    if (report) {
+      if (report.status === "open") return { state: "open", confidence: 99, label: "User Verified Open" };
+      if (report.status === "closed") return { state: "closed", confidence: 0, label: "Reported Closed" };
+      if (report.status === "wait") return { state: "open", confidence: 95, label: "Open (Long Wait)" };
+    }
+
+    let isWithin = false;
+    if (slot.id === "jan1_late") {
+      const d31 = venue.schedule.dec31, j1 = venue.schedule.jan1;
+      isWithin = (!d31.closed && (d31.close >= 26 || (d31.open === 0 && d31.close === 24)))
+              || (!j1.closed && j1.open <= 2);
+    } else {
+      const s = venue.schedule[slot.day];
+      if (s && !s.closed) isWithin = (s.open === 0 && s.close === 24) || (slot.hour >= s.open && slot.hour < s.close);
+    }
+
+    if (!isWithin) return { state: "closed", confidence: 0, label: "Closed at this time" };
+    if (venue.confidence >= 85) return { state: "open", confidence: venue.confidence, label: `Open · ${venue.confidence}%` };
+    if (venue.confidence >= 55) return { state: "likely", confidence: venue.confidence, label: `Likely · ${venue.confidence}%` };
+    return { state: "closed", confidence: venue.confidence, label: `Low Odds · ${venue.confidence}%` };
+  }
+
+  function findNearestPlanB(venue, slot) {
+    let best = null;
+    state.venues.forEach(other => {
+      if (other.id === venue.id) return;
+      const ev = evaluateVenue(other, slot);
+      if (ev.state === "closed") return;
+      const dist = calcDistMeters(venue.lat, venue.lng, other.lat, other.lng);
+      if (!best || dist < best.dist) best = { venue: other, dist, mins: Math.max(1, Math.round(dist / 80)) };
+    });
+    return best;
+  }
+
+  function getFilteredVenues() {
+    const slot = getActiveSlot();
+    return state.venues
+      .map(v => ({ venue: v, evalResult: evaluateVenue(v, slot) }))
+      .filter(({ venue, evalResult }) => {
+        if (state.category !== "all" && venue.category !== state.category) return false;
+        if (state.onlyWarm && !venue.warmRefuge) return false;
+        if (state.onlyAtm && !venue.hasAtm) return false;
+        if (state.onlyWishlist && !state.wishlist.has(venue.id)) return false;
+        if (!state.showClosed && evalResult.state === "closed") return false;
+        return true;
+      })
+      .sort((a, b) => b.evalResult.confidence - a.evalResult.confidence);
+  }
+
+  // =========================================================================
+  // 8. GOOGLE MAPS & HOTEL WALK RADIUS OVERLAY
+  // =========================================================================
+  function createPinIcon(status, isStarred) {
+    const color = status === "open" ? "#10b981" : status === "likely" ? "#f59e0b" : "#ef4444";
+    const stroke = isStarred ? "#fde047" : "#ffffff";
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40">
+      <path d="M16 0C7.2 0 0 7.2 0 16c0 11.2 16 24 16 24s16-12.8 16-24C32 7.2 24.8 0 16 0z" fill="${color}" stroke="${stroke}" stroke-width="${isStarred ? 3.5 : 2.2}"/>
+      <circle cx="16" cy="15" r="5" fill="#0f172a"/></svg>`;
+    return { url: "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg), scaledSize: new google.maps.Size(28, 36), anchor: new google.maps.Point(14, 36) };
+  }
+
+  function initMap() {
+    map = new google.maps.Map(document.getElementById("map"), {
+      center: state.hotel ? { lat: state.hotel.lat, lng: state.hotel.lng } : { lat: 35.6895, lng: 139.7005 },
+      zoom: 13, disableDefaultUI: true, gestureHandling: "greedy",
+      styles: [
+        { elementType: "geometry", stylers: [{ color: "#1d2c4d" }] },
+        { elementType: "labels.text.fill", stylers: [{ color: "#8ec3b9" }] },
+        { elementType: "labels.text.stroke", stylers: [{ color: "#1a3646" }] },
+        { featureType: "road", elementType: "geometry", stylers: [{ color: "#304a7d" }] },
+        { featureType: "water", elementType: "geometry", stylers: [{ color: "#0e1626" }] },
+        { featureType: "poi.business", stylers: [{ visibility: "off" }] }
+      ]
+    });
+    renderHotelOverlay();
+    renderAll();
+  }
+
+  function renderHotelOverlay() {
+    hotelOverlays.forEach(o => o.setMap(null));
+    hotelOverlays = [];
+    if (!map || !state.hotel || typeof google === "undefined") return;
+
+    const pos = { lat: state.hotel.lat, lng: state.hotel.lng };
+    const m = new google.maps.Marker({
+      position: pos, map, title: `Hotel: ${state.hotel.name}`,
+      label: { text: "🏨", fontSize: "18px" }
+    });
+    const c15 = new google.maps.Circle({
+      map, center: pos, radius: 1200, strokeColor: "#38bdf8", strokeOpacity: 0.7, strokeWeight: 1.5, fillColor: "#38bdf8", fillOpacity: 0.09, clickable: false
+    });
+    const c30 = new google.maps.Circle({
+      map, center: pos, radius: 2400, strokeColor: "#a78bfa", strokeOpacity: 0.5, strokeWeight: 1.2, fillColor: "#a78bfa", fillOpacity: 0.04, clickable: false
+    });
+    hotelOverlays.push(m, c15, c30);
+  }
+
+  function renderMarkers(items) {
+    if (!map || typeof google === "undefined") return;
+    markers.forEach(m => m.setMap(null));
+    markers = [];
+    items.forEach(({ venue, evalResult }) => {
+      const m = new google.maps.Marker({
+        position: { lat: venue.lat, lng: venue.lng }, map, title: venue.name,
+        icon: createPinIcon(evalResult.state, state.wishlist.has(venue.id))
+      });
+      m.addListener("click", () => openDetailSheet(venue.id));
+      markers.push(m);
+    });
+  }
+
+  // =========================================================================
+  // 9. LIVE SCAN (Google Places API New — 5,000 Free Pro-Tier Scans/Month)
+  // =========================================================================
+  async function scanCurrentArea() {
+    if (!map || typeof google === "undefined") return showToast("Add your Google Maps API key to use Live Scan.");
+    const btn = document.getElementById("scanAreaBtn");
+    btn.disabled = true; btn.textContent = "⏳ Scanning nearby places...";
+
+    try {
+      const { Place, SearchNearbyRankPreference } = await google.maps.importLibrary("places");
+      const slot = getActiveSlot();
+      const primaryType = state.category === "cafe" ? "cafe"
+                        : state.category === "shop" ? "shopping_mall"
+                        : state.category === "24h" || state.onlyAtm ? "convenience_store"
+                        : "restaurant";
+
+      const { places } = await Place.searchNearby({
+        fields: ["id", "displayName", "location", "formattedAddress", "types"],
+        locationRestriction: { center: map.getCenter(), radius: 900 },
+        includedPrimaryTypes: [primaryType],
+        maxResultCount: 18,
+        rankPreference: SearchNearbyRankPreference.POPULARITY
+      });
+
+      const existing = new Set(state.venues.map(v => v.id));
+      let added = 0;
+      (places || []).forEach(p => {
+        if (!p.location || !p.id) return;
+        const id = `gplace_${p.id}`;
+        if (!existing.has(id)) {
+          state.venues.push(scoreLiveGooglePlace({
+            place_id: p.id, name: p.displayName, vicinity: p.formattedAddress,
+            types: p.types || [], geometry: { location: p.location }
+          }, slot));
+          added++;
+        }
+      });
+      renderAll();
+      showToast(`Scanned! Added ${added} places with Tokyo heuristics.`);
+    } catch (err) {
+      console.error(err);
+      showToast("Scan failed — make sure Places API (New) is enabled.");
+    } finally {
+      btn.disabled = false; btn.textContent = "🔍 Scan Area (Live Google + Heuristics)";
+    }
+  }
+
+  // =========================================================================
+  // 10. CAMERA DOOR-SIGN SCANNER (Gemini Vision Directly From Phone)
+  // =========================================================================
+  async function handleDoorSignPhoto(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const dataUrl = reader.result;
+      const preview = document.getElementById("doorPreview");
+      preview.src = dataUrl; preview.style.display = "block";
+
+      const out = document.getElementById("doorScanResult");
+      const apiKey = localStorage.getItem("tky_gemini_key") || document.getElementById("geminiKeyInput").value.trim();
+
+      if (!apiKey) {
+        out.innerHTML = `<div class="proof-box"><div class="proof-label">No Gemini Key Entered</div>
+          <div class="proof-text">Paste a free Google AI Studio key above to auto-translate door signs, or check the <b>🪧 Signs</b> tab in Intel Hub!</div></div>`;
+        return;
+      }
+
+      out.innerHTML = `<div class="proof-box">⏳ Reading Japanese door sign with Gemini Vision...</div>`;
+      const base64 = dataUrl.split(",")[1];
+      const mimeType = file.type || "image/jpeg";
+
+      const prompt = `Read this Japanese shop door sign (張り紙) about New Year's (年末年始) hours. Return ONLY valid JSON with keys:
+      {"shop_name":"string or Unknown Shop","dec31_closed":boolean,"dec31_label":"e.g. 11:00 - 16:00 or CLOSED","jan1_closed":boolean,"jan1_label":"e.g. CLOSED or 12:00 - 20:00","summary_en":"1-2 sentence plain English summary including reopen date","original_jp":"short key Japanese quote"}`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_VISION_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: base64 } }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+        const json = await res.json();
+        const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        const parsed = JSON.parse(rawText);
+
+        out.innerHTML = `
+          <div class="proof-box">
+            <div class="proof-label">✅ Translated Door Sign</div>
+            <div style="font-weight:800; font-size:15px; margin-top:4px;">${escapeHtml(parsed.shop_name || "Scanned Shop")}</div>
+            <div class="proof-text">${escapeHtml(parsed.summary_en || "")}</div>
+            <div class="proof-jp">${escapeHtml(parsed.original_jp || "")}</div>
+            <div class="hours-grid">
+              <div class="hours-box"><div class="hours-day">DEC 31</div><div class="hours-val">${escapeHtml(parsed.dec31_label || "Check sign")}</div></div>
+              <div class="hours-box"><div class="hours-day">JAN 1</div><div class="hours-val">${escapeHtml(parsed.jan1_label || "Check sign")}</div></div>
+            </div>
+            <button class="primary-btn" style="width:100%; margin-top:10px;" id="pinScannedSignBtn">📍 Pin This Shop on My Map</button>
+          </div>`;
+
+        document.getElementById("pinScannedSignBtn").addEventListener("click", () => pinScannedVenue(parsed));
+      } catch (err) {
+        console.error(err);
+        out.innerHTML = `<div class="proof-box" style="color:#fca5a5;">Could not parse photo. Check your Gemini API key or try a clearer photo.</div>`;
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function pinScannedVenue(parsed) {
+    const saveAt = (lat, lng) => {
+      const newVenue = {
+        id: `scan_${Date.now()}`,
+        name: parsed.shop_name || "Door-Sign Scanned Shop",
+        area: "Pinned by You", category: "food", lat, lng, confidence: 99,
+        warmRefuge: false, hasAtm: false, sourceType: "Your Door-Sign Photo",
+        proof: parsed.summary_en || "Scanned from physical door sign.",
+        proofJp: parsed.original_jp || "", gotchas: ["Door Sign Verified"],
+        schedule: {
+          dec31: parsed.dec31_closed ? { closed: true, label: parsed.dec31_label || "CLOSED" } : { open: 10, close: 21, label: parsed.dec31_label || "Open" },
+          jan1:  parsed.jan1_closed  ? { closed: true, label: parsed.jan1_label  || "CLOSED" } : { open: 10, close: 21, label: parsed.jan1_label  || "Open" }
+        }
+      };
+      state.customVenues.push(newVenue);
+      localStorage.setItem("tky_custom_venues_v2", JSON.stringify(state.customVenues));
+      state.venues.push(newVenue);
+      state.wishlist.add(newVenue.id);
+      saveWishlist();
+      closeModal("scannerModal");
+      renderAll();
+      if (map) { map.panTo({ lat, lng }); map.setZoom(16); }
+      showToast("Door sign pinned to your map!");
+    };
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        p => saveAt(p.coords.latitude, p.coords.longitude),
+        () => saveAt(map ? map.getCenter().lat() : 35.6909, map ? map.getCenter().lng() : 139.7003)
+      );
+    } else {
+      saveAt(map ? map.getCenter().lat() : 35.6909, map ? map.getCenter().lng() : 139.7003);
+    }
+  }
+
+  // =========================================================================
+  // 11. UI RENDERING (Time Slots, List, Bottom Sheet, Intel Hub)
+  // =========================================================================
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function renderTimeSlots() {
+    const el = document.getElementById("timeSlots");
+    el.innerHTML = TIME_SLOTS.map(s => `
+      <button class="slot-pill ${s.id === state.slotId ? "active" : ""}" data-slot="${s.id}">
+        <div class="slot-day">${s.dayLabel}</div><div class="slot-name">${s.name}</div>
+      </button>`).join("");
+    el.querySelectorAll(".slot-pill").forEach(b => b.addEventListener("click", () => {
+      state.slotId = b.dataset.slot; renderTimeSlots(); renderAll();
+    }));
+  }
+
+  function renderList(items) {
+    const el = document.getElementById("listView");
+    if (!items.length) {
+      el.innerHTML = `<div style="text-align:center; color:var(--muted); padding:40px 16px;">No places match these filters.<br/>Try clearing a chip or tapping <b>Scan Area</b>.</div>`;
+      return;
+    }
+    const slot = getActiveSlot();
+    el.innerHTML = items.map(({ venue, evalResult }) => {
+      const hotelDist = state.hotel ? ` · 🚶 ${Math.max(1, Math.round(calcDistMeters(state.hotel.lat, state.hotel.lng, venue.lat, venue.lng) / 80))}m from hotel` : "";
+      return `
+      <article class="venue-card" data-id="${escapeHtml(venue.id)}">
+        <div class="card-header">
+          <div>
+            <h3 class="venue-title">${state.wishlist.has(venue.id) ? "⭐ " : ""}${escapeHtml(venue.name)}</h3>
+            <div class="venue-sub">${escapeHtml(venue.area)}${hotelDist}</div>
+          </div>
+          <span class="badge ${evalResult.state}">${escapeHtml(evalResult.label)}</span>
+        </div>
+        <div style="font-size:12px; color:#cbd5e1;"><b>${slot.dayLabel}:</b> ${escapeHtml(venue.schedule[slot.day].label)}</div>
+        <div class="gotcha-row">${(venue.gotchas || []).map(g => `<span class="gotcha-tag">${escapeHtml(g)}</span>`).join("")}</div>
+      </article>`;
+    }).join("");
+    el.querySelectorAll(".venue-card").forEach(c => c.addEventListener("click", () => openDetailSheet(c.dataset.id)));
+  }
+
+  function openDetailSheet(venueId) {
+    const venue = state.venues.find(v => v.id === venueId);
+    if (!venue) return;
+    state.selectedVenueId = venueId;
+
+    const slot = getActiveSlot();
+    const evalResult = evaluateVenue(venue, slot);
+    const planB = findNearestPlanB(venue, slot);
+    const starred = state.wishlist.has(venue.id);
+    const currentReport = state.userReports[`${venue.id}__${slot.day}`]?.status || null;
+    const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${venue.lat},${venue.lng}&travelmode=walking`;
+    const hotelWalk = state.hotel ? ` · 🏨 ${Math.max(1, Math.round(calcDistMeters(state.hotel.lat, state.hotel.lng, venue.lat, venue.lng)/80))} min walk from hotel` : "";
+
+    document.getElementById("sheetContent").innerHTML = `
+      <div class="sheet-top">
+        <div>
+          <span class="badge ${evalResult.state}" style="margin-bottom:5px;">${escapeHtml(evalResult.label)}</span>
+          <h2 style="margin:0; font-size:17.5px; line-height:1.25;">${escapeHtml(venue.name)}</h2>
+          <div style="font-size:12px; color:var(--muted); margin-top:3px;">${escapeHtml(venue.area)}${hotelWalk}</div>
+        </div>
+        <button class="close-x" id="closeSheetBtn">✕</button>
+      </div>
+
+      <div class="hours-grid">
+        <div class="hours-box"><div class="hours-day">DEC 31 (Ōmisoka)</div>
+          <div class="hours-val" style="color:${venue.schedule.dec31.closed ? '#fca5a5' : '#f8fafc'}">${escapeHtml(venue.schedule.dec31.label)}</div></div>
+        <div class="hours-box"><div class="hours-day">JAN 1 (Ganjitsu)</div>
+          <div class="hours-val" style="color:${venue.schedule.jan1.closed ? '#fca5a5' : '#6ee7b7'}">${escapeHtml(venue.schedule.jan1.label)}</div></div>
+      </div>
+
+      <div class="proof-box">
+        <div class="proof-label">Proof Receipt · ${escapeHtml(venue.sourceType)}</div>
+        <div class="proof-text">${escapeHtml(venue.proof)}</div>
+        ${venue.proofJp ? `<div class="proof-jp">${escapeHtml(venue.proofJp)}</div>` : ""}
+        ${venue.sourceUrl ? `<a href="${escapeHtml(venue.sourceUrl)}" target="_blank" rel="noopener" style="display:inline-block; margin-top:6px; font-size:11.5px; color:var(--blue);">View Original Source ↗</a>` : ""}
+      </div>
+
+      <div class="gotcha-row" style="margin-top:9px;">
+        ${(venue.gotchas || []).map(g => `<span class="gotcha-tag">${escapeHtml(g)}</span>`).join("")}
+      </div>
+
+      <div class="action-row">
+        <a class="primary-btn" href="${mapsUrl}" target="_blank" rel="noopener">🚶 Walk Here</a>
+        <button class="secondary-btn" id="toggleStarBtn">${starred ? "⭐ Saved" : "☆ Wishlist"}</button>
+      </div>
+
+      ${planB ? `<button class="planb-btn" id="planBBtn">
+        <span>🔄 Too Busy / Sold Out? <b>Plan B: ${escapeHtml(planB.venue.name)}</b></span>
+        <span>${planB.mins}m →</span>
+      </button>` : ""}
+
+      <div class="crowd-section">
+        <div class="crowd-title">Standing outside right now? Tap to update (${slot.dayLabel}):</div>
+        <div class="crowd-btns">
+          <button class="crowd-btn ${currentReport === 'open' ? 'selected' : ''}" data-report="open">✅ Open</button>
+          <button class="crowd-btn ${currentReport === 'wait' ? 'selected' : ''}" data-report="wait">⏳ Long Wait</button>
+          <button class="crowd-btn ${currentReport === 'closed' ? 'selected' : ''}" data-report="closed">🔒 Shutters</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("closeSheetBtn").addEventListener("click", closeDetailSheet);
+    document.getElementById("toggleStarBtn").addEventListener("click", () => {
+      if (state.wishlist.has(venue.id)) state.wishlist.delete(venue.id); else state.wishlist.add(venue.id);
+      saveWishlist(); renderAll(); openDetailSheet(venue.id);
+    });
+    if (planB) {
+      document.getElementById("planBBtn").addEventListener("click", () => {
+        if (map) { map.panTo({ lat: planB.venue.lat, lng: planB.venue.lng }); map.setZoom(15); }
+        openDetailSheet(planB.venue.id);
+      });
+    }
+    document.querySelectorAll(".crowd-btn").forEach(b => b.addEventListener("click", () => {
+      state.userReports[`${venue.id}__${slot.day}`] = { status: b.dataset.report, ts: Date.now() };
+      localStorage.setItem("tky_reports_v2", JSON.stringify(state.userReports));
+      showToast("Status saved!"); renderAll(); openDetailSheet(venue.id);
+    }));
+
+    document.getElementById("sheetBackdrop").classList.add("open");
+    document.getElementById("detailSheet").classList.add("open");
+  }
+
+  function closeDetailSheet() {
+    document.getElementById("sheetBackdrop").classList.remove("open");
+    document.getElementById("detailSheet").classList.remove("open");
+  }
+
+  function renderIntelTab(tab) {
+    state.intelTab = tab;
+    document.querySelectorAll("#intelTabs .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    const body = document.getElementById("intelBody");
+
+    if (tab === "buzz") {
+      if (!state.buzz.length) {
+        body.innerHTML = `<div class="card-panel">
+          <div style="font-weight:700; margin-bottom:4px;">💬 Live Reddit & Tokyo Community Buzz</div>
+          <div style="font-size:12.5px; color:var(--muted); line-height:1.5;">
+            Once your GitHub Action crawler runs (Dec 10–Jan 2), live posts from <b>r/JapanTravelTips</b> & <b>r/Tokyo</b> mentioning open Dec 31 / Jan 1 spots appear right here automatically.
+          </div></div>`;
+      } else {
+        body.innerHTML = state.buzz.map(item => `
+          <div class="card-panel">
+            <div style="font-size:11px; color:var(--blue); font-weight:700;">${escapeHtml(item.source)} · ${escapeHtml(item.date || "")}</div>
+            <div style="font-size:13.5px; font-weight:700; margin:4px 0;">${escapeHtml(item.title)}</div>
+            <div style="font-size:12px; color:#cbd5e1; line-height:1.45;">${escapeHtml(item.snippet || "")}</div>
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" style="display:inline-block; margin-top:6px; font-size:11.5px; color:var(--blue);">Open Thread ↗</a>
+          </div>`).join("");
+      }
+    } else if (tab === "trains") {
+      const t = state.trains || {
+        summary: "JR East & Tokyo Metro announce official NYE all-night service (終夜運転) in early December. Historically, only select JR lines (like Yamanote & Chuo-Sobu) run limited overnight intervals (~15–30 min), while most Tokyo Metro & private subway lines STOP around midnight.",
+        lines: [
+          { name: "JR Yamanote Line", status: "Check early Dec notice (usually limited all-night)" },
+          { name: "Tokyo Metro Subways", status: "Historically NO all-night service (ends ~00:30)" },
+          { name: "Backup Plan", status: "Pin your hotel (🏨) to stay inside the 30-min walk ring or wait in a 24h Warm Refuge until ~05:00 first train." }
+        ]
+      };
+      body.innerHTML = `
+        <div class="card-panel">
+          <div style="font-size:11px; color:var(--amber); font-weight:700;">NYE OVERNIGHT TRAINS (終夜運転)</div>
+          <div style="font-size:13px; line-height:1.5; margin-top:5px;">${escapeHtml(t.summary)}</div>
+        </div>
+        ${(t.lines || []).map(l => `<div class="card-panel"><div style="font-weight:700; font-size:13.5px;">🚆 ${escapeHtml(l.name)}</div><div style="font-size:12px; color:#cbd5e1; margin-top:3px;">${escapeHtml(l.status)}</div></div>`).join("")}`;
+    } else if (tab === "signs") {
+      body.innerHTML = `
+        <div class="kanji-grid">
+          <div class="card-panel"><div class="kanji-big" style="color:var(--green)">営業中</div><div class="kanji-sub">Open now</div></div>
+          <div class="card-panel"><div class="kanji-big" style="color:var(--red)">休業 / 定休</div><div class="kanji-sub">Closed</div></div>
+          <div class="card-panel"><div class="kanji-big">大晦日</div><div class="kanji-sub">Dec 31</div></div>
+          <div class="card-panel"><div class="kanji-big">元日 / 元旦</div><div class="kanji-sub">Jan 1</div></div>
+          <div class="card-panel"><div class="kanji-big" style="color:var(--amber)">時短営業</div><div class="kanji-sub">Shortened hours</div></div>
+          <div class="card-panel"><div class="kanji-big" style="color:var(--amber)">売り切れ</div><div class="kanji-sub">Sold out</div></div>
+          <div class="card-panel"><div class="kanji-big">年末年始</div><div class="kanji-sub">Year-end/New Year</div></div>
+          <div class="card-panel"><div class="kanji-big">正月料金</div><div class="kanji-sub">Holiday surcharge</div></div>
+        </div>
+        <div class="card-panel">
+          <div style="font-size:15px; font-weight:800;">今日、営業していますか？</div>
+          <div style="font-size:11.5px; color:var(--muted);">Are you open today?</div>
+        </div>
+        <div class="card-panel">
+          <div style="font-size:15px; font-weight:800;">ラストオーダーは何時ですか？</div>
+          <div style="font-size:11.5px; color:var(--muted);">What time is last order?</div>
+        </div>`;
+    } else if (tab === "wishlist") {
+      const saved = state.venues.filter(v => state.wishlist.has(v.id));
+      body.innerHTML = `
+        <div class="card-panel">
+          <div style="font-weight:700; font-size:13.5px;">⭐ Watch Your Favorite Spots With the Crawler</div>
+          <p style="font-size:12px; color:var(--muted); margin:5px 0 8px;">Add any restaurant or cafe URL/Instagram handle to export a ready-to-paste <code>targets.json</code> entry for your daily GitHub crawler.</p>
+          <input id="wlName" class="field-input" placeholder="Shop name (e.g., Afuri Ramen Harajuku)" />
+          <input id="wlUrl" class="field-input" placeholder="Official URL, Tabelog, or notice page" />
+          <button class="primary-btn" style="width:100%; margin-top:8px;" id="exportTargetBtn">📋 Copy targets.json Snippet</button>
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin:8px 0 6px;">Starred Venues (${saved.length}):</div>
+        ${saved.length ? saved.map(v => `<div class="card-panel" style="display:flex; justify-content:space-between; align-items:center;">
+          <div><b>${escapeHtml(v.name)}</b><div style="font-size:11.5px; color:var(--muted);">${escapeHtml(v.area)}</div></div>
+          <button class="secondary-btn" style="padding:6px 10px; font-size:11px;" onclick="closeModal('intelModal'); openDetailSheet('${escapeHtml(v.id)}')">View</button>
+        </div>`).join("") : `<div class="card-panel" style="color:var(--muted); font-size:12.5px;">Tap ☆ Wishlist on any venue card to save it here.</div>`}`;
+
+      document.getElementById("exportTargetBtn").addEventListener("click", () => {
+        const name = document.getElementById("wlName").value.trim() || "My Tokyo Spot";
+        const url = document.getElementById("wlUrl").value.trim() || "https://example.com";
+        const c = map ? map.getCenter() : { lat: () => 35.6895, lng: () => 139.7005 };
+        const snippet = JSON.stringify({
+          id: name.toLowerCase().replace(/[^a-z0-9]+/g, "_"),
+          name, area: "Tokyo", category: "food", wishlist: true,
+          lat: Number(c.lat().toFixed(4)), lng: Number(c.lng().toFixed(4)),
+          urls: [url]
+        }, null, 2);
+        navigator.clipboard?.writeText(snippet).then(() => showToast("Copied targets.json entry!"));
+      });
+    }
+  }
+
+  function saveWishlist() { localStorage.setItem("tky_wishlist_v2", JSON.stringify(Array.from(state.wishlist))); }
+  function openModal(id) { document.getElementById(id).classList.add("open"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+  function renderAll() { const items = getFilteredVenues(); renderMarkers(items); renderList(items); updateOnlineBadge(); }
+  function showToast(msg) {
+    const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  // =========================================================================
+  // 12. EVENT WIRING
+  // =========================================================================
+  document.getElementById("filterChips").addEventListener("click", e => {
+    const btn = e.target.closest(".chip"); if (!btn) return;
+    if (btn.id === "toggleClosedChip") { state.showClosed = !state.showClosed; btn.classList.toggle("warn-active", state.showClosed); }
+    else if (btn.id === "warmFilterChip") { state.onlyWarm = !state.onlyWarm; btn.classList.toggle("gold-active", state.onlyWarm); }
+    else if (btn.id === "atmFilterChip") { state.onlyAtm = !state.onlyAtm; btn.classList.toggle("active", state.onlyAtm); }
+    else if (btn.id === "wishFilterChip") { state.onlyWishlist = !state.onlyWishlist; btn.classList.toggle("gold-active", state.onlyWishlist); }
+    else if (btn.dataset.cat) {
+      state.category = btn.dataset.cat;
+      document.querySelectorAll("#filterChips .chip[data-cat]").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    renderAll();
+  });
+
+  document.getElementById("viewToggleBtn").addEventListener("click", e => {
+    state.listMode = !state.listMode;
+    document.getElementById("listView").classList.toggle("visible", state.listMode);
+    e.currentTarget.classList.toggle("active", state.listMode);
+    e.currentTarget.textContent = state.listMode ? "🗺️ Map" : "☰ List";
+  });
+
+  document.getElementById("hubStrip").addEventListener("click", e => {
+    const b = e.target.closest(".hub-btn"); if (!b || !map) return;
+    map.panTo({ lat: parseFloat(b.dataset.lat), lng: parseFloat(b.dataset.lng) }); map.setZoom(14);
+  });
+
+  document.getElementById("locateBtn").addEventListener("click", () => {
+    if (!navigator.geolocation) return showToast("GPS unavailable.");
+    navigator.geolocation.getCurrentPosition(pos => {
+      const c = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      if (map) {
+        map.panTo(c); map.setZoom(15);
+        if (userLocationMarker) userLocationMarker.setMap(null);
+        userLocationMarker = new google.maps.Marker({
+          position: c, map, icon: { path: google.maps.SymbolPath.CIRCLE, scale: 8, fillColor: "#38bdf8", fillOpacity: 1, strokeColor: "#fff", strokeWeight: 2.5 }
+        });
+      }
+      showToast("Centered on your GPS!");
+    }, () => showToast("Location permission denied."));
+  });
+
+  // Modals
+  document.getElementById("intelBtn").addEventListener("click", () => { renderIntelTab(state.intelTab); openModal("intelModal"); });
+  document.getElementById("intelTabs").addEventListener("click", e => {
+    const b = e.target.closest(".tab-btn"); if (b) renderIntelTab(b.dataset.tab);
+  });
+
+  document.getElementById("scanSignBtn").addEventListener("click", () => {
+    document.getElementById("geminiKeyInput").value = localStorage.getItem("tky_gemini_key") || "";
+    openModal("scannerModal");
+  });
+  document.getElementById("saveGeminiKeyBtn").addEventListener("click", () => {
+    localStorage.setItem("tky_gemini_key", document.getElementById("geminiKeyInput").value.trim());
+    showToast("Gemini key saved locally on your phone.");
+  });
+  document.getElementById("triggerCameraBtn").addEventListener("click", () => document.getElementById("doorPhotoInput").click());
+  document.getElementById("doorPhotoInput").addEventListener("change", e => handleDoorSignPhoto(e.target.files[0]));
+
+  document.getElementById("hotelBtn").addEventListener("click", () => {
+    document.getElementById("hotelNameInput").value = state.hotel?.name || "";
+    openModal("hotelModal");
+  });
+  function setHotel(lat, lng) {
+    state.hotel = { name: document.getElementById("hotelNameInput").value.trim() || "My Tokyo Hotel", lat, lng };
+    localStorage.setItem("tky_hotel_v2", JSON.stringify(state.hotel));
+    renderHotelOverlay(); renderAll(); closeModal("hotelModal");
+    showToast("Hotel pinned with 15m & 30m walk rings!");
+  }
+  document.getElementById("hotelUseMapCenterBtn").addEventListener("click", () => {
+    setHotel(map ? map.getCenter().lat() : 35.6909, map ? map.getCenter().lng() : 139.7003);
+  });
+  document.getElementById("hotelUseGpsBtn").addEventListener("click", () => {
+    navigator.geolocation?.getCurrentPosition(p => setHotel(p.coords.latitude, p.coords.longitude), () => showToast("GPS denied."));
+  });
+  document.getElementById("clearHotelBtn").addEventListener("click", () => {
+    state.hotel = null; localStorage.removeItem("tky_hotel_v2"); renderHotelOverlay(); renderAll(); closeModal("hotelModal"); showToast("Hotel cleared.");
+  });
+
+  document.getElementById("scanAreaBtn").addEventListener("click", scanCurrentArea);
+  document.getElementById("sheetBackdrop").addEventListener("click", closeDetailSheet);
+
+  // =========================================================================
+  // 13. BOOTSTRAP
+  // =========================================================================
+  renderTimeSlots();
+  loadCrawledData();
+
+  if (!GOOGLE_MAPS_API_KEY || GOOGLE_MAPS_API_KEY === "YOUR_GOOGLE_MAPS_API_KEY") {
+    document.getElementById("map").innerHTML = `
+      <div class="nokey-banner">
+        <div style="font-size:36px; margin-bottom:8px;">🗺️</div>
+        <h3 style="margin:0 0 8px;">Paste Your Google Maps API Key</h3>
+        <p style="font-size:13px; color:#94a3b8; max-width:340px; line-height:1.5; margin:0 0 14px;">
+          Replace <code>YOUR_GOOGLE_MAPS_API_KEY</code> in <code>index.html</code> (Maps JS API + Places API New).
+        </p>
+        <button class="primary-btn" style="flex:0; padding:10px 18px;" onclick="document.getElementById('viewToggleBtn').click()">
+          Preview Everything in List View
+        </button>
+      </div>`;
+  } else {
+    const s = document.createElement("script");
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}&libraries=places&callback=initMap`;
+    s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  }
+</script>
+</body>
+</html>

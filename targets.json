@@ -1,0 +1,58 @@
+{
+  "venues": [
+    {
+      "id": "skytree_solamachi",
+      "name": "Tokyo Solamachi (Skytree Town)",
+      "area": "Sumida / Asakusa",
+      "category": "shop",
+      "lat": 35.7101,
+      "lng": 139.8107,
+      "hasAtm": true,
+      "wishlist": true,
+      "urls": ["https://www.tokyo-solamachi.jp/en/"]
+    },
+    {
+      "id": "roppongi_hills",
+      "name": "Roppongi Hills",
+      "area": "Roppongi",
+      "category": "shop",
+      "lat": 35.6605,
+      "lng": 139.7292,
+      "wishlist": false,
+      "urls": ["https://www.roppongihills.com/en/"]
+    },
+    {
+      "id": "isetan_shinjuku",
+      "name": "Isetan Shinjuku Department Store",
+      "area": "Shinjuku",
+      "category": "shop",
+      "lat": 35.6916,
+      "lng": 139.7046,
+      "urls": ["https://www.mistore.jp/store/shinjuku.html"]
+    },
+    {
+      "id": "isetan_cafe_example",
+      "name": "Cafe Inside Isetan (Parent-Rule Demo)",
+      "area": "Shinjuku",
+      "category": "cafe",
+      "parent_id": "isetan_shinjuku",
+      "lat": 35.6915,
+      "lng": 139.7047,
+      "urls": []
+    },
+    {
+      "id": "divercity_odaiba",
+      "name": "DiverCity Tokyo Plaza",
+      "area": "Odaiba",
+      "category": "shop",
+      "lat": 35.6251,
+      "lng": 139.7755,
+      "hasAtm": true,
+      "urls": ["https://mitsui-shopping-park.com/divercity-tokyo/en/"]
+    }
+  ],
+  "train_urls": [
+    "https://www.jreast.co.jp/e/",
+    "https://www.tokyometro.jp/en/"
+  ]
+}
