@@ -1,0 +1,32 @@
+{
+  "updated_at": "2026-11-28 03:52 JST",
+  "venues": [
+    {
+      "id": "isetan_cafe_example",
+      "name": "Cafe Inside Isetan (Parent-Rule Demo)",
+      "area": "Shinjuku",
+      "category": "cafe",
+      "parent_id": "isetan_shinjuku",
+      "lat": 35.6915,
+      "lng": 139.7047,
+      "confidence": 70,
+      "sourceType": "Inside Complex",
+      "proof": "Follows parent building schedule.",
+      "gotchas": [
+        "Inside Larger Building"
+      ],
+      "schedule": {
+        "dec31": {
+          "open": 10,
+          "close": 20,
+          "label": "Follows building"
+        },
+        "jan1": {
+          "open": 10,
+          "close": 20,
+          "label": "Follows building"
+        }
+      }
+    }
+  ]
+}
