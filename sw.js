@@ -1,4 +1,4 @@
-const CACHE_NAME = "tokyo-open-ny-v2";
+const CACHE_NAME = "tokyo-open-ny-v3";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./data/venues.json", "./data/buzz.json", "./data/trains.json"];
 
 self.addEventListener("install", e => {
