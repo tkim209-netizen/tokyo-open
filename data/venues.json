@@ -1,6 +1,98 @@
 {
-  "updated_at": "2026-12-10 10:19 JST",
+  "updated_at": "2026-12-11 10:13 JST",
   "venues": [
+    {
+      "id": "skytree_solamachi",
+      "name": "Tokyo Solamachi (Skytree Town)",
+      "area": "Sumida / Asakusa",
+      "category": "shop",
+      "parent_id": null,
+      "lat": 35.7101,
+      "lng": 139.8107,
+      "warmRefuge": false,
+      "hasAtm": true,
+      "confidence": 75,
+      "sourceType": "Official Crawled Notice",
+      "sourceUrl": "https://www.tokyo-solamachi.jp/en/",
+      "proof": "The text mentions an announcement regarding New Year's business hours changes for Tokyo Solamachi, but does not provide the specific hours for Dec 30, Dec 31, Jan 1, and Jan 2.",
+      "proofJp": "東京ソラマチ® 年末年始 営業時間変更店舗のお知らせ",
+      "gotchas": [
+        "missing_specific_hours",
+        "notice_title_only"
+      ],
+      "schedule": {
+        "dec30": {
+          "closed": false,
+          "open": null,
+          "close": null,
+          "label": "unknown"
+        },
+        "dec31": {
+          "closed": false,
+          "open": null,
+          "close": null,
+          "label": "unknown"
+        },
+        "jan1": {
+          "closed": false,
+          "open": null,
+          "close": null,
+          "label": "unknown"
+        },
+        "jan2": {
+          "closed": false,
+          "open": null,
+          "close": null,
+          "label": "unknown"
+        }
+      }
+    },
+    {
+      "id": "roppongi_hills",
+      "name": "Roppongi Hills",
+      "area": "Roppongi",
+      "category": "shop",
+      "parent_id": null,
+      "lat": 35.6605,
+      "lng": 139.7292,
+      "warmRefuge": false,
+      "hasAtm": false,
+      "confidence": 75,
+      "sourceType": "Official Crawled Notice",
+      "sourceUrl": "https://www.roppongihills.com/en/",
+      "proof": "The provided text mentions a general notice regarding year-end and New Year operations from Dec 4, 2026 to Jan 3, 2027, and a winter sale starting Jan 2, 2027, but does not specify exact opening and closing hours for Dec 30, Dec 31, Jan 1, or Jan 2.",
+      "proofJp": "年末年始の営業に関するご案内 2026年12月04日～2027年01月03日",
+      "gotchas": [
+        "missing exact hours",
+        "mentions year-end and new year notice period"
+      ],
+      "schedule": {
+        "dec30": {
+          "closed": false,
+          "open": null,
+          "close": null,
+          "label": "Normal Hours / Unspecified"
+        },
+        "dec31": {
+          "closed": false,
+          "open": null,
+          "close": null,
+          "label": "Normal Hours / Unspecified"
+        },
+        "jan1": {
+          "closed": false,
+          "open": null,
+          "close": null,
+          "label": "Normal Hours / Unspecified"
+        },
+        "jan2": {
+          "closed": false,
+          "open": null,
+          "close": null,
+          "label": "Normal Hours / Unspecified"
+        }
+      }
+    },
     {
       "id": "isetan_cafe_example",
       "name": "Cafe Inside Isetan (Parent-Rule Demo)",
