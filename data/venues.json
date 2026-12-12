@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 10:13 JST",
+  "updated_at": "2026-12-12 10:12 JST",
   "venues": [
     {
       "id": "skytree_solamachi",
@@ -60,36 +60,36 @@
       "confidence": 75,
       "sourceType": "Official Crawled Notice",
       "sourceUrl": "https://www.roppongihills.com/en/",
-      "proof": "The provided text mentions a general notice regarding year-end and New Year operations from Dec 4, 2026 to Jan 3, 2027, and a winter sale starting Jan 2, 2027, but does not specify exact opening and closing hours for Dec 30, Dec 31, Jan 1, or Jan 2.",
-      "proofJp": "年末年始の営業に関するご案内 2026年12月04日～2027年01月03日",
+      "proof": "The text mentions a general New Year operating hours notice period from Dec 4, 2026 to Jan 3, 2027, and the Roppongi Hills Winter Sale starting on January 2, 2027, but does not provide specific hourly opening and closing times for Dec 30, Dec 31, Jan 1, or Jan 2.",
+      "proofJp": "年末年始の営業に関するご案内 2026年12月04日～2027年01月03日 / 六本木ヒルズセール 2027年1月2日（土）スタート！",
       "gotchas": [
-        "missing exact hours",
-        "mentions year-end and new year notice period"
+        "missing-hourly-data",
+        "sale-starts-jan2"
       ],
       "schedule": {
         "dec30": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Unspecified"
+          "label": "Normal Hours / Not Specified"
         },
         "dec31": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Unspecified"
+          "label": "Normal Hours / Not Specified"
         },
         "jan1": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Unspecified"
+          "label": "Normal Hours / Not Specified"
         },
         "jan2": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Unspecified"
+          "label": "January 2 Sale Starts"
         }
       }
     },
