@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12 10:12 JST",
+  "updated_at": "2026-12-13 10:24 JST",
   "venues": [
     {
       "id": "skytree_solamachi",
@@ -60,36 +60,35 @@
       "confidence": 75,
       "sourceType": "Official Crawled Notice",
       "sourceUrl": "https://www.roppongihills.com/en/",
-      "proof": "The text mentions a general New Year operating hours notice period from Dec 4, 2026 to Jan 3, 2027, and the Roppongi Hills Winter Sale starting on January 2, 2027, but does not provide specific hourly opening and closing times for Dec 30, Dec 31, Jan 1, or Jan 2.",
-      "proofJp": "年末年始の営業に関するご案内 2026年12月04日～2027年01月03日 / 六本木ヒルズセール 2027年1月2日（土）スタート！",
+      "proof": "The text mentions a New Year operating hours notice for Roppongi Hills running from Dec 4, 2026 to Jan 3, 2027, and a winter sale starting January 2, but specific hours for Dec 30, 31, Jan 1, and Jan 2 are not detailed.",
+      "proofJp": "年末年始の営業に関するご案内",
       "gotchas": [
-        "missing-hourly-data",
-        "sale-starts-jan2"
+        "Generic New Year notice referenced without specific daily hours"
       ],
       "schedule": {
         "dec30": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Not Specified"
+          "label": "Normal/Unspecified"
         },
         "dec31": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Not Specified"
+          "label": "Normal/Unspecified"
         },
         "jan1": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Not Specified"
+          "label": "Normal/Unspecified"
         },
         "jan2": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "January 2 Sale Starts"
+          "label": "Normal/Unspecified"
         }
       }
     },
