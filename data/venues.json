@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 09:56 JST",
+  "updated_at": "2026-12-17 09:41 JST",
   "venues": [
     {
       "id": "skytree_solamachi",
@@ -14,35 +14,35 @@
       "confidence": 75,
       "sourceType": "Official Crawled Notice",
       "sourceUrl": "https://www.tokyo-solamachi.jp/en/",
-      "proof": "The text mentions a notice about New Year's business hour changes and a Food Marche early opening at 9:00 on December 31, but specific hours for Dec 30, Jan 1, and Jan 2 are not detailed.",
-      "proofJp": "東京ソラマチ® 年末年始 営業時間変更店舗のお知らせ / フードマルシェ 12/31(木)9時アーリーオープンのご案内",
+      "proof": "The text mentions a New Year's business hours change notice and a Food Marche early opening at 9:00 on December 31, but specific hours for Dec 30, Jan 1, and Jan 2 are not detailed.",
+      "proofJp": "東京ソラマチ フードマルシェ 12/31(木)9時アーリーオープンのご案内",
       "gotchas": [
-        "partial_hours",
-        "notice_only"
+        "Partial hours only for Dec 31",
+        "General notice exists without full schedule in text"
       ],
       "schedule": {
         "dec30": {
           "closed": false,
-          "open": null,
-          "close": null,
+          "open": 0,
+          "close": 0,
           "label": "Not specified"
         },
         "dec31": {
           "closed": false,
-          "open": 900,
-          "close": null,
+          "open": 9,
+          "close": 0,
           "label": "Food Marche early open at 9:00"
         },
         "jan1": {
           "closed": false,
-          "open": null,
-          "close": null,
+          "open": 0,
+          "close": 0,
           "label": "Not specified"
         },
         "jan2": {
           "closed": false,
-          "open": null,
-          "close": null,
+          "open": 0,
+          "close": 0,
           "label": "Not specified"
         }
       }
@@ -60,8 +60,8 @@
       "confidence": 75,
       "sourceType": "Official Crawled Notice",
       "sourceUrl": "https://www.roppongihills.com/en/",
-      "proof": "The provided text mentions a general notice regarding year-end and New Year operations from December 4, 2026, to January 3, 2027, and a sale starting January 2, 2027, but specific daily operating hours for Dec 30, Dec 31, Jan 1, and Jan 2 are not detailed.",
-      "proofJp": "年末年始の営業に関するご案内",
+      "proof": "The text mentions a general New Year operating hours information notice period from Dec 4, 2026 to Jan 3, 2027 and a winter sale starting on Jan 2, 2027, but does not provide specific daily hours for Dec 30, Dec 31, Jan 1, or Jan 2.",
+      "proofJp": "年末年始の営業に関するご案内 2026年12月04日（） ～ 2027年01月03日（）",
       "gotchas": [
         "missing specific hours",
         "mentions new year notice period"
@@ -71,25 +71,25 @@
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Unspecified"
+          "label": "Normal/Unspecified"
         },
         "dec31": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Unspecified"
+          "label": "Normal/Unspecified"
         },
         "jan1": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Unspecified"
+          "label": "Normal/Unspecified"
         },
         "jan2": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Unspecified"
+          "label": "Normal/Unspecified"
         }
       }
     },
