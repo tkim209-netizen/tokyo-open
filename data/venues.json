@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 09:38 JST",
+  "updated_at": "2026-12-20 09:30 JST",
   "venues": [
     {
       "id": "skytree_solamachi",
@@ -14,36 +14,35 @@
       "confidence": 75,
       "sourceType": "Official Crawled Notice",
       "sourceUrl": "https://www.tokyo-solamachi.jp/en/",
-      "proof": "The text mentions an announcement for Tokyo Solamachi New Year's business hours changes (東京ソラマチ® 年末年始 営業時間変更店舗のお知らせ), but does not provide the specific hours for Dec 30, Dec 31, Jan 1, or Jan 2.",
+      "proof": "The text mentions an announcement regarding New Year operating hour changes for Tokyo Solamachi, but does not provide the specific hours for individual dates.",
       "proofJp": "東京ソラマチ® 年末年始 営業時間変更店舗のお知らせ",
       "gotchas": [
-        "missing specific hours",
-        "requires clicking sub-link for details"
+        "Hours notice exists but specific times are not detailed in text"
       ],
       "schedule": {
         "dec30": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Unspecified"
+          "label": "Normal Hours"
         },
         "dec31": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Unspecified"
+          "label": "Normal Hours"
         },
         "jan1": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Unspecified"
+          "label": "Normal Hours"
         },
         "jan2": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours / Unspecified"
+          "label": "Normal Hours"
         }
       }
     },
@@ -60,36 +59,36 @@
       "confidence": 75,
       "sourceType": "Official Crawled Notice",
       "sourceUrl": "https://www.roppongihills.com/en/",
-      "proof": "The text mentions a New Year operating hours notice period from Dec 4, 2026 to Jan 3, 2027 and indicates that the Roppongi Hills Winter Sale starts on January 2, 2027, but specific daily opening and closing hours are not provided.",
+      "proof": "The text mentions a general New Year operating hours notice period from December 4, 2026, to January 3, 2027, and a winter sale starting January 2, 2021/2027, but does not provide specific daily hours for Dec 30-Jan 2.",
       "proofJp": "年末年始の営業に関するご案内 2026年12月04日（） ～ 2027年01月03日（）",
       "gotchas": [
         "missing specific hours",
-        "sale starts jan 2"
+        "mentions general notice period"
       ],
       "schedule": {
         "dec30": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Not specified"
+          "label": "Not Specified"
         },
         "dec31": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Not specified"
+          "label": "Not Specified"
         },
         "jan1": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Not specified"
+          "label": "Not Specified"
         },
         "jan2": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Winter sale starts Jan 2"
+          "label": "Not Specified"
         }
       }
     },
