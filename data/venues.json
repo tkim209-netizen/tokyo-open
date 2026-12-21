@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 09:30 JST",
+  "updated_at": "2026-12-21 09:50 JST",
   "venues": [
     {
       "id": "skytree_solamachi",
@@ -17,32 +17,33 @@
       "proof": "The text mentions an announcement regarding New Year operating hour changes for Tokyo Solamachi, but does not provide the specific hours for individual dates.",
       "proofJp": "東京ソラマチ® 年末年始 営業時間変更店舗のお知らせ",
       "gotchas": [
-        "Hours notice exists but specific times are not detailed in text"
+        "hours not specified in snippet",
+        "requires visiting sub-page"
       ],
       "schedule": {
         "dec30": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours"
+          "label": "normal hours"
         },
         "dec31": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours"
+          "label": "normal hours"
         },
         "jan1": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours"
+          "label": "normal hours"
         },
         "jan2": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Normal Hours"
+          "label": "normal hours"
         }
       }
     },
@@ -59,36 +60,36 @@
       "confidence": 75,
       "sourceType": "Official Crawled Notice",
       "sourceUrl": "https://www.roppongihills.com/en/",
-      "proof": "The text mentions a general New Year operating hours notice period from December 4, 2026, to January 3, 2027, and a winter sale starting January 2, 2021/2027, but does not provide specific daily hours for Dec 30-Jan 2.",
+      "proof": "The text mentions a general New Year operating hours notice period from Dec 4, 2026 to Jan 3, 2027 and the Roppongi Hills Winter Sale starting on January 2, 2027, but specific daily hours are not detailed.",
       "proofJp": "年末年始の営業に関するご案内 2026年12月04日（） ～ 2027年01月03日（）",
       "gotchas": [
-        "missing specific hours",
-        "mentions general notice period"
+        "general_notice_only",
+        "sale_starts_jan2"
       ],
       "schedule": {
         "dec30": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Not Specified"
+          "label": "Not specified"
         },
         "dec31": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Not Specified"
+          "label": "Not specified"
         },
         "jan1": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Not Specified"
+          "label": "Not specified"
         },
         "jan2": {
           "closed": false,
           "open": null,
           "close": null,
-          "label": "Not Specified"
+          "label": "Winter sale starts Jan 2"
         }
       }
     },
