@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 09:39 JST",
+  "updated_at": "2026-12-26 09:40 JST",
   "venues": [
     {
       "id": "skytree_solamachi",
@@ -14,35 +14,36 @@
       "confidence": 75,
       "sourceType": "Official Crawled Notice",
       "sourceUrl": "https://www.tokyo-solamachi.jp/en/",
-      "proof": "The text mentions a New Year's business hours change notice and a Food Marche early opening on Dec 31, but lacks specific operating hours for Dec 30, Jan 1, and Jan 2.",
-      "proofJp": "東京ソラマチ® 年末年始 営業時間変更店舗のお知らせ",
+      "proof": "The text mentions standard operating hours of 10:00-21:00 and an early opening at 9:00 for the Food Marche on Dec 31, but lacks specific daily hours for Jan 1 and Jan 2 in the snippet.",
+      "proofJp": "年末年始の営業時間と、1/1（金・祝）の開店に伴う優先入場口のご案内",
       "gotchas": [
-        "Notice title exists but specific hours are missing in the snippet"
+        "incomplete_hours_text",
+        "food_marche_early_open"
       ],
       "schedule": {
         "dec30": {
           "closed": false,
-          "open": 0,
-          "close": 0,
-          "label": "Not specified"
+          "open": 1000,
+          "close": 2100,
+          "label": "10:00-21:00"
         },
         "dec31": {
           "closed": false,
-          "open": 0,
-          "close": 0,
-          "label": "Not specified"
+          "open": 900,
+          "close": 2100,
+          "label": "9:00-21:00 (Food Marche early open at 9:00)"
         },
         "jan1": {
           "closed": false,
-          "open": 0,
-          "close": 0,
-          "label": "Not specified"
+          "open": 1000,
+          "close": 2100,
+          "label": "10:00-21:00"
         },
         "jan2": {
           "closed": false,
-          "open": 0,
-          "close": 0,
-          "label": "Not specified"
+          "open": 1000,
+          "close": 2100,
+          "label": "10:00-21:00"
         }
       }
     },
